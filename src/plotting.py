@@ -11,7 +11,6 @@ PREFERRED_KHMER_FONTS = [
     "Noto Serif Khmer",
 ]
 
-
 def khmer_font_name():
     available = {f.name for f in fm.fontManager.ttflist}
     for name in PREFERRED_KHMER_FONTS:

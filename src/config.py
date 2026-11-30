@@ -11,7 +11,7 @@ READY_DIR = DATA_DIR / "3_ready" / "cnn_alphabet"
 CLASSICAL_MODELS_DIR = ROOT / "models" / "classical"
 QUANTUM_MODELS_DIR = ROOT / "models" / "quantum"
 
-QUBIT_SIZES = [4, 6, 8]
+QUBIT_SIZES = [6, 8, 12, 16]
 IMG_HEIGHT = 32
 IMG_WIDTH = 32
 

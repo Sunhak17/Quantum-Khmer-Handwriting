@@ -17,8 +17,7 @@ def _decode_to_gray(image_bytes):
         raise ValueError("Could not decode image bytes")
     return img
 
-
-def prepare_image(image_bytes, img_height=IMG_HEIGHT, img_width=IMG_WIDTH):
+def prepare_image(image_bytes, img_height=IMG_HEIGHT, img_width=IMG_WIDTH, max_aspect_ratio=2.0):
     gray = _decode_to_gray(image_bytes)
     inverted = 255 - gray
 
@@ -30,6 +29,24 @@ def prepare_image(image_bytes, img_height=IMG_HEIGHT, img_width=IMG_WIDTH):
         cropped = inverted[y:y + h, x:x + w]
     else:
         cropped = inverted
+
+    crop_h, crop_w = cropped.shape[:2]
+
+    # Training renders have a bounding-box aspect ratio of ~1.3 (median) and rarely
+    # exceed ~2.0. Trim the excess of an overly long axis (centered) so the resize
+    # below is driven by the character's actual extent, not by stray spread on one
+    # axis -- padding the short axis instead would leave the scale factor unchanged
+    # and not help, since the long axis would still dominate the fit.
+    if crop_w > crop_h * max_aspect_ratio:
+        target_w = max(1, round(crop_h * max_aspect_ratio))
+        excess = crop_w - target_w
+        left = excess // 2
+        cropped = cropped[:, left:left + target_w]
+    elif crop_h > crop_w * max_aspect_ratio:
+        target_h = max(1, round(crop_w * max_aspect_ratio))
+        excess = crop_h - target_h
+        top = excess // 2
+        cropped = cropped[top:top + target_h, :]
 
     crop_h, crop_w = cropped.shape[:2]
     scale = min(img_width / crop_w, img_height / crop_h)

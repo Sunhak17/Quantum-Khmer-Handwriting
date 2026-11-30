@@ -1,0 +1,14 @@
+section,class,precision,recall,f1-score,support
+Overall,accuracy,,,0.92,396.0
+Overall,macro avg,0.93,0.92,0.92,396.0
+Overall,weighted avg,0.93,0.92,0.92,396.0
+Best 5,ខ,1.0,1.0,1.0,12.0
+Best 5,អ,1.0,1.0,1.0,12.0
+Best 5,ឈ,1.0,1.0,1.0,12.0
+Best 5,ណ,1.0,1.0,1.0,12.0
+Best 5,ថ,1.0,1.0,1.0,12.0
+Worst 5,ក,0.73,0.67,0.7,12.0
+Worst 5,ភ,0.82,0.75,0.78,12.0
+Worst 5,យ,0.82,0.75,0.78,12.0
+Worst 5,ឃ,0.77,0.83,0.8,12.0
+Worst 5,ន,0.77,0.83,0.8,12.0

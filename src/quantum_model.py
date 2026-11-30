@@ -9,7 +9,6 @@ REUPLOAD_MAX_QUBITS = 4
 def default_reupload(n_qubits):
     return n_qubits <= REUPLOAD_MAX_QUBITS
 
-
 def init_weights(n_qubits, n_layers=None, seed=0):
     if n_layers is None:
         n_layers = N_LAYERS
@@ -17,15 +16,20 @@ def init_weights(n_qubits, n_layers=None, seed=0):
     values = rng.uniform(0, 2 * np.pi, size=(n_layers, n_qubits, 2))
     return pnp.array(values, requires_grad=True)
 
-
 def make_qnode(n_qubits, n_layers=None, noise_prob=0.0, reupload=None):
     if n_layers is None:
         n_layers = N_LAYERS
     if reupload is None:
         reupload = default_reupload(n_qubits)
-    dev = qml.device("default.mixed" if noise_prob > 0 else "default.qubit", wires=n_qubits)
 
-    @qml.qnode(dev, interface="autograd")
+    if noise_prob > 0:
+        dev = qml.device("default.mixed", wires=n_qubits)
+        diff_method = "best"
+    else:
+        dev = qml.device("lightning.qubit", wires=n_qubits)
+        diff_method = "adjoint"
+
+    @qml.qnode(dev, interface="autograd", diff_method=diff_method)
     def circuit(x, weights):
         def encode():
             for q in range(n_qubits):
