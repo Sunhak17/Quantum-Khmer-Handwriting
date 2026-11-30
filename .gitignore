@@ -1,6 +1,5 @@
-# Datasets and research-tree trained models 
+# Datasets
 /data/
-/models/
 
 # Python
 __pycache__/
