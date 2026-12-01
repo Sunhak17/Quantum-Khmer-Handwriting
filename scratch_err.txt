@@ -1,0 +1,274 @@
+ename: KeyboardInterrupt
+evalue: 
+[31m---------------------------------------------------------------------------[39m
+[31mKeyboardInterrupt[39m                         Traceback (most recent call last)
+[36mCell[39m[36m [39m[32mIn[6][39m[32m, line 19[39m
+[32m     15[39m [38;5;28;01melse[39;00m:
+[32m     16[39m     [38;5;66;03m# 16q uses a shallower 6-layer circuit instead of the canonical 10 layers used by[39;00m
+[32m     17[39m     [38;5;66;03m# 6q/8q/12q -- at 10 layers a single epoch measured ~1.5-2 hours, making full training[39;00m
+[32m     18[39m     [38;5;66;03m# impractical; fewer layers cuts per-epoch cost and reduces barren-plateau risk.[39;00m
+[32m---> [39m[32m19[39m     history, best_epoch, best_val_acc, test_acc, n_classes = train_one_model([32m16[39m, n_layers=n_layers_16q)
+[32m     20[39m     all_history.extend(history)
+[32m     21[39m     row = {
+[32m     22[39m         [33m"qubits"[39m: [32m16[39m, [33m"layers"[39m: n_layers_16q, [33m"n_classes"[39m: n_classes,
+
+[36mCell[39m[36m [39m[32mIn[4][39m[32m, line 103[39m, in [36mtrain_one_model[39m[34m(n_qubits, n_layers)[39m
+[32m     99[39m 
+[32m    100[39m             [38;5;28;01mdef[39;00m cost(*p, X_batch=X_batch, y_batch=y_batch):
+[32m    101[39m                 [38;5;28;01mreturn[39;00m qm.cross_entropy(class_probs(X_batch, *p), y_batch)
+[32m    102[39m 
+[32m--> [39m[32m103[39m             new_params, loss_val = opt.step_and_cost(cost, *params)
+[32m    104[39m             params = tuple(new_params)
+[32m    105[39m             epoch_losses.append(float(loss_val))
+[32m    106[39m 
+
+[36mFile [39m[32m~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pennylane\optimize\gradient_descent.py:64[39m, in [36mGradientDescentOptimizer.step_and_cost[39m[34m(self, objective_fn, grad_fn, *args, **kwargs)[39m
+[32m     44[39m [38;5;28;01mdef[39;00m[38;5;250m [39m[34mstep_and_cost[39m([38;5;28mself[39m, objective_fn, *args, grad_fn=[38;5;28;01mNone[39;00m, **kwargs):
+[32m     45[39m [38;5;250m    [39m[33;03m"""Update trainable arguments with one step of the optimizer and return the corresponding[39;00m
+[32m     46[39m [33;03m    objective function value prior to the step.[39;00m
+[32m     47[39m 
+[32m   (...)[39m[32m     61[39m [33;03m        If single arg is provided, list [array] is replaced by array.[39;00m
+[32m     62[39m [33;03m    """[39;00m
+[32m---> [39m[32m64[39m     g, forward = [30;43mself[39;49m[30;43m.[39;49m[30;43mcompute_grad[39;49m[30;43m([39;49m[30;43mobjective_fn[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mkwargs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mgrad_fn[39;49m[30;43m=[39;49m[30;43mgrad_fn[39;49m[30;43m)[39;49m
+[32m     65[39m     new_args = [38;5;28mself[39m.apply_grad(g, args)
+[32m     67[39m     [38;5;28;01mif[39;00m forward [38;5;129;01mis[39;00m [38;5;28;01mNone[39;00m:
+
+[36mFile [39m[32m~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pennylane\optimize\gradient_descent.py:122[39m, in [36mGradientDescentOptimizer.compute_grad[39m[34m(objective_fn, args, kwargs, grad_fn)[39m
+[32m    104[39m [38;5;250m[39m[33mr[39m[33;03m"""Compute the gradient of the objective function at the given point and return it along with[39;00m
+[32m    105[39m [33;03mthe objective function forward pass (if available).[39;00m
+[32m    106[39m 
+[32m   (...)[39m[32m    119[39m [33;03m    will not be evaluated and instead ``None`` will be returned.[39;00m
+[32m    120[39m [33;03m"""[39;00m
+[32m    121[39m g = get_gradient(objective_fn) [38;5;28;01mif[39;00m grad_fn [38;5;129;01mis[39;00m [38;5;28;01mNone[39;00m [38;5;28;01melse[39;00m grad_fn
+[32m--> [39m[32m122[39m grad = [30;43mg[39;49m[30;43m([39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+[32m    123[39m forward = [38;5;28mgetattr[39m(g, [33m"[39m[33mforward[39m[33m"[39m, [38;5;28;01mNone[39;00m)
+[32m    125[39m num_trainable_args = [38;5;28msum[39m([38;5;28mgetattr[39m(arg, [33m"[39m[33mrequires_grad[39m[33m"[39m, [38;5;28;01mFalse[39;00m) [38;5;28;01mfor[39;00m arg [38;5;129;01min[39;00m args)
+
+[36mFile [39m[32m~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pennylane\_grad\grad.py:369[39m, in [36mgrad.__call__[39m[34m(self, *args, **kwargs)[39m
+[32m    366[39m [38;5;28;01mif[39;00m [38;5;28mself[39m._h:
+[32m    367[39m     [38;5;28;01mraise[39;00m [38;5;167;01mValueError[39;00m([33mf[39m[33m"[39m[33mh = [39m[38;5;132;01m{[39;00m[38;5;28mself[39m._h[38;5;132;01m}[39;00m[33m unsupported without QJIT. Must be ``None``.[39m[33m"[39m)
+[32m--> [39m[32m369[39m [38;5;28;01mreturn[39;00m [30;43mself[39;49m[30;43m.[39;49m[30;43m_autograd_call[39;49m[30;43m([39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+
+[36mFile [39m[32m~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pennylane\_grad\grad.py:385[39m, in [36mgrad._autograd_call[39m[34m(self, *args, **kwargs)[39m
+[32m    382[39m     [38;5;28mself[39m._forward = [38;5;28mself[39m._func(*args, **kwargs)
+[32m    383[39m     [38;5;28;01mreturn[39;00m ()
+[32m--> [39m[32m385[39m grad_value, ans = [30;43mgrad_fn[39;49m[30;43m([39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m  [38;5;66;03m# pylint: disable=not-callable[39;00m
+[32m    386[39m [38;5;28mself[39m._forward = ans
+[32m    388[39m [38;5;28;01mreturn[39;00m grad_value
+
+[36mFile [39m[32m~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\autograd\wrap_util.py:23[39m, in [36munary_to_nary.<locals>.nary_operator.<locals>.nary_f[39m[34m(*args, **kwargs)[39m
+[32m     21[39m [38;5;28;01melse[39;00m:
+[32m     22[39m     x = [38;5;28mtuple[39m(args[i] [38;5;28;01mfor[39;00m i [38;5;129;01min[39;00m argnum)
+[32m---> [39m[32m23[39m [38;5;28;01mreturn[39;00m [30;43munary_operator[39;49m[30;43m([39;49m[30;43munary_f[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mx[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43mnary_op_args[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mnary_op_kwargs[39;49m[30;43m)[39;49m
+
+[36mFile [39m[32m~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pennylane\_grad\grad.py:403[39m, in [36mgrad._grad_with_forward[39m[34m(fun, x)[39m
+[32m    397[39m [38;5;129m@staticmethod[39m
+[32m    398[39m [38;5;129m@unary_to_nary[39m
+[32m    399[39m [38;5;28;01mdef[39;00m[38;5;250m [39m[34m_grad_with_forward[39m(fun, x):
+[32m    400[39m [38;5;250m    [39m[33;03m"""This function is a replica of ``autograd.grad``, with the only[39;00m
+[32m    401[39m [33;03m    difference being that it returns both the gradient *and* the forward pass[39;00m
+[32m    402[39m [33;03m    value."""[39;00m
+[32m--> [39m[32m403[39m     vjp, ans = [30;43m_make_vjp[39;49m[30;43m([39;49m[30;43mfun[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mx[39;49m[30;43m)[39;49m  [38;5;66;03m# pylint: disable=redefined-outer-name[39;00m
+[32m    405[39m     [38;5;28;01mif[39;00m vspace(ans).size != [32m1[39m:
+[32m    406[39m         [38;5;28;01mraise[39;00m [38;5;167;01mTypeError[39;00m(
+[32m    407[39m             [33m"[39m[33mGrad only applies to real scalar-output functions. [39m[33m"[39m
+[32m    408[39m             [33m"[39m[33mTry jacobian, elementwise_grad or holomorphic_grad.[39m[33m"[39m
+[32m    409[39m         )
+
+[36mFile [39m[32m~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\autograd\core.py:12[39m, in [36mmake_vjp[39m[34m(fun, x)[39m
+[32m     10[39m [38;5;28;01mdef[39;00m[38;5;250m [39m[34mmake_vjp[39m(fun, x):
+[32m     11[39m     start_node = VJPNode.new_root()
+[32m---> [39m[32m12[39m     end_value, end_node = [30;43mtrace[39;49m[30;43m([39;49m[30;43mstart_node[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mfun[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mx[39;49m[30;43m)[39;49m
+[32m     13[39m     [38;5;28;01mif[39;00m end_node [38;5;129;01mis[39;00m [38;5;28;01mNone[39;00m:
+[32m     15[39m         [38;5;28;01mdef[39;00m[38;5;250m [39m[34mvjp[39m(g):
+
+[36mFile [39m[32m~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\autograd\tracer.py:12[39m, in [36mtrace[39m[34m(start_node, fun, x)[39m
+[32m     10[39m [38;5;28;01mwith[39;00m trace_stack.new_trace() [38;5;28;01mas[39;00m t:
+[32m     11[39m     start_box = new_box(x, t, start_node)
+[32m---> [39m[32m12[39m     end_box = [30;43mfun[39;49m[30;43m([39;49m[30;43mstart_box[39;49m[30;43m)[39;49m
+[32m     13[39m     [38;5;28;01mif[39;00m isbox(end_box) [38;5;129;01mand[39;00m end_box._trace == start_box._trace:
+[32m     14[39m         [38;5;28;01mreturn[39;00m end_box._value, end_box._node
+
+[36mFile [39m[32m~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\autograd\wrap_util.py:17[39m, in [36munary_to_nary.<locals>.nary_operator.<locals>.nary_f.<locals>.unary_f[39m[34m(x)[39m
+[32m     15[39m [38;5;28;01melse[39;00m:
+[32m     16[39m     subargs = subvals(args, [38;5;28mzip[39m(argnum, x))
+[32m---> [39m[32m17[39m [38;5;28;01mreturn[39;00m [30;43mfun[39;49m[30;43m([39;49m[30;43m*[39;49m[30;43msubargs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+
+[36mCell[39m[36m [39m[32mIn[4][39m[32m, line 101[39m, in [36mtrain_one_model.<locals>.cost[39m[34m(X_batch, y_batch, *p)[39m
+[32m    100[39m             [38;5;28;01mdef[39;00m cost(*p, X_batch=X_batch, y_batch=y_batch):
+[32m--> [39m[32m101[39m                 [38;5;28;01mreturn[39;00m qm.cross_entropy(class_probs(X_batch, *p), y_batch)
+
+[36mCell[39m[36m [39m[32mIn[4][39m[32m, line 12[39m, in [36mtrain_one_model.<locals>.class_probs[39m[34m(X, cw, hw, hb, ls)[39m
+[32m     11[39m     [38;5;28;01mdef[39;00m class_probs(X, cw, hw, hb, ls):
+[32m---> [39m[32m12[39m         feats = pnp.stack(qnode(X, cw), axis=-[32m1[39m)
+[32m     13[39m         [38;5;28;01mreturn[39;00m qm.apply_head(feats, hw, hb, ls)
+
+[36mFile [39m[32m~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pennylane\workflow\qnode.py:880[39m, in [36mQNode.__call__[39m[34m(self, *args, **kwargs)[39m
+[32m    877[39m     [38;5;28;01mfrom[39;00m[38;5;250m [39m[34;01m.[39;00m[34;01m_capture_qnode[39;00m[38;5;250m [39m[38;5;28;01mimport[39;00m capture_qnode  [38;5;66;03m# pylint: disable=import-outside-toplevel[39;00m
+[32m    879[39m     [38;5;28;01mreturn[39;00m capture_qnode([38;5;28mself[39m, *args, **kwargs)
+[32m--> [39m[32m880[39m [38;5;28;01mreturn[39;00m [30;43mself[39;49m[30;43m.[39;49m[30;43m_impl_call[39;49m[30;43m([39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+
+[36mFile [39m[32m~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pennylane\workflow\qnode.py:853[39m, in [36mQNode._impl_call[39m[34m(self, *args, **kwargs)[39m
+[32m    850[39m [38;5;66;03m# Calculate the classical jacobians if necessary[39;00m
+[32m    851[39m [38;5;28mself[39m._compile_pipeline.set_classical_component([38;5;28mself[39m, args, kwargs)
+[32m--> [39m[32m853[39m res = [30;43mexecute[39;49m[30;43m([39;49m
+[32m    854[39m [30;43m    [39;49m[30;43m([39;49m[30;43mtape[39;49m[30;43m,[39;49m[30;43m)[39;49m[30;43m,[39;49m
+[32m    855[39m [30;43m    [39;49m[30;43mdevice[39;49m[30;43m=[39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43mdevice[39;49m[30;43m,[39;49m
+[32m    856[39m [30;43m    [39;49m[30;43mdiff_method[39;49m[30;43m=[39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43mdiff_method[39;49m[30;43m,[39;49m
+[32m    857[39m [30;43m    [39;49m[30;43minterface[39;49m[30;43m=[39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43minterface[39;49m[30;43m,[39;49m
+[32m    858[39m [30;43m    [39;49m[30;43mtransform_program[39;49m[30;43m=[39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43m_compile_pipeline[39;49m[30;43m,[39;49m
+[32m    859[39m [30;43m    [39;49m[30;43mgradient_kwargs[39;49m[30;43m=[39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43mgradient_kwargs[39;49m[30;43m,[39;49m
+[32m    860[39m [30;43m    [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43mexecute_kwargs[39;49m[30;43m,[39;49m
+[32m    861[39m [30;43m[39;49m[30;43m)[39;49m
+[32m    862[39m res = res[[32m0[39m]
+[32m    864[39m [38;5;66;03m# convert result to the interface in case the qfunc has no parameters[39;00m
+
+[36mFile [39m[32m~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pennylane\workflow\execution.py:239[39m, in [36mexecute[39m[34m(tapes, device, diff_method, interface, grad_on_execution, cache, cachesize, max_diff, device_vjp, postselect_mode, mcm_method, gradient_kwargs, transform_program, executor_backend)[39m
+[32m    235[39m tapes, outer_post_processing = outer_transform(tapes)
+[32m    237[39m [38;5;28;01massert[39;00m [38;5;129;01mnot[39;00m outer_transform.is_informative, [33m"[39m[33mshould only contain device preprocessing[39m[33m"[39m
+[32m--> [39m[32m239[39m results = [30;43mrun[39;49m[30;43m([39;49m[30;43mtapes[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mdevice[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mconfig[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43minner_transform[39;49m[30;43m)[39;49m
+[32m    240[39m [38;5;28;01mreturn[39;00m user_post_processing(outer_post_processing(results))
+
+[36mFile [39m[32m~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pennylane\workflow\run.py:341[39m, in [36mrun[39m[34m(tapes, device, config, inner_transform_program)[39m
+[32m    338[39m         params = tape.get_parameters(trainable_only=[38;5;28;01mFalse[39;00m)
+[32m    339[39m         tape.trainable_params = math.get_trainable_indices(params)
+[32m--> [39m[32m341[39m results = [30;43mml_execute[39;49m[30;43m([39;49m[30;43mtapes[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mexecute_fn[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mjpc[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mdevice[39;49m[30;43m=[39;49m[30;43mdevice[39;49m[30;43m)[39;49m
+[32m    342[39m [38;5;28;01mreturn[39;00m results
+
+[36mFile [39m[32m~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pennylane\workflow\interfaces\autograd.py:144[39m, in [36mautograd_execute[39m[34m(tapes, execute_fn, jpc, device)[39m
+[32m    139[39m     tape.trainable_params = qp.math.get_trainable_indices(params)
+[32m    141[39m parameters = autograd.builtins.tuple(
+[32m    142[39m     [autograd.builtins.list(t.get_parameters()) [38;5;28;01mfor[39;00m t [38;5;129;01min[39;00m tapes]
+[32m    143[39m )
+[32m--> [39m[32m144[39m [38;5;28;01mreturn[39;00m [30;43m_execute[39;49m[30;43m([39;49m[30;43mparameters[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mtuple[39;49m[30;43m([39;49m[30;43mtapes[39;49m[30;43m)[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mexecute_fn[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mjpc[39;49m[30;43m)[39;49m
+
+[36mFile [39m[32m~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\autograd\tracer.py:50[39m, in [36mprimitive.<locals>.f_wrapped[39m[34m(*args, **kwargs)[39m
+[32m     48[39m parents = [38;5;28mtuple[39m(box._node [38;5;28;01mfor[39;00m _, box [38;5;129;01min[39;00m boxed_args)
+[32m     49[39m argnums = [38;5;28mtuple[39m(argnum [38;5;28;01mfor[39;00m argnum, _ [38;5;129;01min[39;00m boxed_args)
+[32m---> [39m[32m50[39m ans = [30;43mf_wrapped[39;49m[30;43m([39;49m[30;43m*[39;49m[30;43margvals[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+[32m     51[39m node = node_constructor(ans, f_wrapped, argvals, kwargs, argnums, parents)
+[32m     52[39m [38;5;28;01mreturn[39;00m new_box(ans, trace, node)
+
+[36mFile [39m[32m~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\autograd\tracer.py:54[39m, in [36mprimitive.<locals>.f_wrapped[39m[34m(*args, **kwargs)[39m
+[32m     52[39m     [38;5;28;01mreturn[39;00m new_box(ans, trace, node)
+[32m     53[39m [38;5;28;01melse[39;00m:
+[32m---> [39m[32m54[39m     [38;5;28;01mreturn[39;00m [30;43mf_raw[39;49m[30;43m([39;49m[30;43m*[39;49m[30;43margs[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43m*[39;49m[30;43m*[39;49m[30;43mkwargs[39;49m[30;43m)[39;49m
+
+[36mFile [39m[32m~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pennylane\workflow\interfaces\autograd.py:179[39m, in [36m_execute[39m[34m(parameters, tapes, execute_fn, jpc)[39m
+[32m    161[39m [38;5;129m@autograd[39m.extend.primitive
+[32m    162[39m [38;5;28;01mdef[39;00m[38;5;250m [39m[34m_execute[39m(
+[32m    163[39m     parameters,
+[32m   (...)[39m[32m    166[39m     jpc,
+[32m    167[39m ):
+[32m    168[39m [38;5;250m    [39m[33;03m"""Autodifferentiable wrapper around a way of executing tapes.[39;00m
+[32m    169[39m 
+[32m    170[39m [33;03m    Args:[39;00m
+[32m   (...)[39m[32m    177[39m 
+[32m    178[39m [33;03m    """[39;00m
+[32m--> [39m[32m179[39m     [38;5;28;01mreturn[39;00m _to_autograd([30;43mexecute_fn[39;49m[30;43m([39;49m[30;43mtapes[39;49m[30;43m)[39;49m)
+
+[36mFile [39m[32m~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pennylane\workflow\jacobian_products.py:485[39m, in [36mDeviceDerivatives.execute_and_cache_jacobian[39m[34m(self, tapes)[39m
+[32m    483[39m [38;5;28;01mif[39;00m logger.isEnabledFor(logging.DEBUG):  [38;5;66;03m# pragma: no cover[39;00m
+[32m    484[39m     logger.debug([33m"[39m[33mForward pass called with [39m[38;5;132;01m%s[39;00m[33m"[39m, tapes)
+[32m--> [39m[32m485[39m results, jac = [30;43mself[39;49m[30;43m.[39;49m[30;43m_dev_execute_and_compute_derivatives[39;49m[30;43m([39;49m[30;43mtapes[39;49m[30;43m)[39;49m
+[32m    486[39m [38;5;28mself[39m._results_cache[tapes] = results
+[32m    487[39m [38;5;28mself[39m._jacs_cache[tapes] = jac
+
+[36mFile [39m[32m~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pennylane\workflow\jacobian_products.py:450[39m, in [36mDeviceDerivatives._dev_execute_and_compute_derivatives[39m[34m(self, tapes)[39m
+[32m    444[39m [38;5;250m[39m[33;03m"""[39;00m
+[32m    445[39m [33;03mConverts tapes to numpy before computing the the results and derivatives on the device.[39;00m
+[32m    446[39m 
+[32m    447[39m [33;03mDispatches between the two different device interfaces.[39;00m
+[32m    448[39m [33;03m"""[39;00m
+[32m    449[39m numpy_tapes, _ = qp.transforms.convert_to_numpy_parameters(tapes)
+[32m--> [39m[32m450[39m [38;5;28;01mreturn[39;00m [30;43mself[39;49m[30;43m.[39;49m[30;43m_device[39;49m[30;43m.[39;49m[30;43mexecute_and_compute_derivatives[39;49m[30;43m([39;49m[30;43mnumpy_tapes[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43m_execution_config[39;49m[30;43m)[39;49m
+
+[36mFile [39m[32m~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pennylane\devices\modifiers\simulator_tracking.py:100[39m, in [36m_track_execute_and_compute_derivatives.<locals>.execute_and_compute_derivatives[39m[34m(self, circuits, execution_config)[39m
+[32m     94[39m     [38;5;28mself[39m.tracker.update(
+[32m     95[39m         execute_and_derivative_batches=[32m1[39m,
+[32m     96[39m         executions=[38;5;28mlen[39m(batch),
+[32m     97[39m         derivatives=[38;5;28mlen[39m(batch),
+[32m     98[39m     )
+[32m     99[39m     [38;5;28mself[39m.tracker.record()
+[32m--> [39m[32m100[39m [38;5;28;01mreturn[39;00m [30;43muntracked_execute_and_compute_derivatives[39;49m[30;43m([39;49m[30;43mself[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mcircuits[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mexecution_config[39;49m[30;43m)[39;49m
+
+[36mFile [39m[32m~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pennylane\devices\modifiers\single_tape_support.py:65[39m, in [36m_make_execute_and_compute_derivatives.<locals>.execute_and_compute_derivatives[39m[34m(self, circuits, execution_config)[39m
+[32m     63[39m     is_single_circuit = [38;5;28;01mTrue[39;00m
+[32m     64[39m     circuits = (circuits,)
+[32m---> [39m[32m65[39m results, jacs = [30;43mbatch_execute_and_compute_derivatives[39;49m[30;43m([39;49m[30;43mself[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mcircuits[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mexecution_config[39;49m[30;43m)[39;49m
+[32m     66[39m [38;5;28;01mreturn[39;00m (results[[32m0[39m], jacs[[32m0[39m]) [38;5;28;01mif[39;00m is_single_circuit [38;5;28;01melse[39;00m (results, jacs)
+
+[36mFile [39m[32m~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pennylane\devices\modifiers\simulator_tracking.py:100[39m, in [36m_track_execute_and_compute_derivatives.<locals>.execute_and_compute_derivatives[39m[34m(self, circuits, execution_config)[39m
+[32m     94[39m     [38;5;28mself[39m.tracker.update(
+[32m     95[39m         execute_and_derivative_batches=[32m1[39m,
+[32m     96[39m         executions=[38;5;28mlen[39m(batch),
+[32m     97[39m         derivatives=[38;5;28mlen[39m(batch),
+[32m     98[39m     )
+[32m     99[39m     [38;5;28mself[39m.tracker.record()
+[32m--> [39m[32m100[39m [38;5;28;01mreturn[39;00m [30;43muntracked_execute_and_compute_derivatives[39;49m[30;43m([39;49m[30;43mself[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mcircuits[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mexecution_config[39;49m[30;43m)[39;49m
+
+[36mFile [39m[32m~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pennylane\devices\modifiers\single_tape_support.py:65[39m, in [36m_make_execute_and_compute_derivatives.<locals>.execute_and_compute_derivatives[39m[34m(self, circuits, execution_config)[39m
+[32m     63[39m     is_single_circuit = [38;5;28;01mTrue[39;00m
+[32m     64[39m     circuits = (circuits,)
+[32m---> [39m[32m65[39m results, jacs = [30;43mbatch_execute_and_compute_derivatives[39;49m[30;43m([39;49m[30;43mself[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mcircuits[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mexecution_config[39;49m[30;43m)[39;49m
+[32m     66[39m [38;5;28;01mreturn[39;00m (results[[32m0[39m], jacs[[32m0[39m]) [38;5;28;01mif[39;00m is_single_circuit [38;5;28;01melse[39;00m (results, jacs)
+
+[36mFile [39m[32m~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pennylane_lightning\lightning_base\lightning_base.py:462[39m, in [36mLightningBase.execute_and_compute_derivatives[39m[34m(self, circuits, execution_config)[39m
+[32m    459[39m     execution_config = ExecutionConfig(gradient_method=[33m"[39m[33madjoint[39m[33m"[39m)
+[32m    461[39m batch_obs = execution_config.device_options.get([33m"[39m[33mbatch_obs[39m[33m"[39m, [38;5;28mself[39m._batch_obs)
+[32m--> [39m[32m462[39m results = [30;43mtuple[39;49m[30;43m([39;49m
+[32m    463[39m [30;43m    [39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43msimulate_and_jacobian[39;49m[30;43m([39;49m
+[32m    464[39m [30;43m        [39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43mdynamic_wires_from_circuit[39;49m[30;43m([39;49m[30;43mcircuit[39;49m[30;43m)[39;49m[30;43m,[39;49m
+[32m    465[39m [30;43m        [39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43m_statevector[39;49m[30;43m,[39;49m
+[32m    466[39m [30;43m        [39;49m[30;43mbatch_obs[39;49m[30;43m=[39;49m[30;43mbatch_obs[39;49m[30;43m,[39;49m
+[32m    467[39m [30;43m        [39;49m[30;43mwire_map[39;49m[30;43m=[39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43m_wire_map[39;49m[30;43m,[39;49m
+[32m    468[39m [30;43m    [39;49m[30;43m)[39;49m
+[32m    469[39m [30;43m    [39;49m[30;43;01mfor[39;49;00m[30;43m [39;49m[30;43mcircuit[39;49m[30;43m [39;49m[30;43;01min[39;49;00m[30;43m [39;49m[30;43mcircuits[39;49m
+[32m    470[39m [30;43m[39;49m[30;43m)[39;49m
+[32m    471[39m [38;5;28;01mreturn[39;00m [38;5;28mtuple[39m([38;5;28mzip[39m(*results))
+
+[36mFile [39m[32m~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pennylane_lightning\lightning_base\lightning_base.py:463[39m, in [36m<genexpr>[39m[34m(.0)[39m
+[32m    459[39m     execution_config = ExecutionConfig(gradient_method=[33m"[39m[33madjoint[39m[33m"[39m)
+[32m    461[39m batch_obs = execution_config.device_options.get([33m"[39m[33mbatch_obs[39m[33m"[39m, [38;5;28mself[39m._batch_obs)
+[32m    462[39m results = [38;5;28mtuple[39m(
+[32m--> [39m[32m463[39m     [30;43mself[39;49m[30;43m.[39;49m[30;43msimulate_and_jacobian[39;49m[30;43m([39;49m
+[32m    464[39m [30;43m        [39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43mdynamic_wires_from_circuit[39;49m[30;43m([39;49m[30;43mcircuit[39;49m[30;43m)[39;49m[30;43m,[39;49m
+[32m    465[39m [30;43m        [39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43m_statevector[39;49m[30;43m,[39;49m
+[32m    466[39m [30;43m        [39;49m[30;43mbatch_obs[39;49m[30;43m=[39;49m[30;43mbatch_obs[39;49m[30;43m,[39;49m
+[32m    467[39m [30;43m        [39;49m[30;43mwire_map[39;49m[30;43m=[39;49m[30;43mself[39;49m[30;43m.[39;49m[30;43m_wire_map[39;49m[30;43m,[39;49m
+[32m    468[39m [30;43m    [39;49m[30;43m)[39;49m
+[32m    469[39m     [38;5;28;01mfor[39;00m circuit [38;5;129;01min[39;00m circuits
+[32m    470[39m )
+[32m    471[39m [38;5;28;01mreturn[39;00m [38;5;28mtuple[39m([38;5;28mzip[39m(*results))
+
+[36mFile [39m[32m~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pennylane_lightning\lightning_base\lightning_base.py:336[39m, in [36mLightningBase.simulate_and_jacobian[39m[34m(self, circuit, state, batch_obs, wire_map)[39m
+[32m    334[39m res = [38;5;28mself[39m.simulate(circuit, state)
+[32m    335[39m [38;5;66;03m# pylint: disable=not-callable[39;00m
+[32m--> [39m[32m336[39m jac = [30;43mself[39;49m[30;43m.[39;49m[30;43mLightningAdjointJacobian[39;49m[30;43m([39;49m[30;43mstate[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mbatch_obs[39;49m[30;43m=[39;49m[30;43mbatch_obs[39;49m[30;43m)[39;49m[30;43m.[39;49m[30;43mcalculate_jacobian[39;49m[30;43m([39;49m[30;43mcircuit[39;49m[30;43m)[39;49m
+[32m    337[39m [38;5;28;01mreturn[39;00m res, jac
+
+[36mFile [39m[32m~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\pennylane_lightning\lightning_qubit\_adjoint_jacobian.py:112[39m, in [36mLightningAdjointJacobian.calculate_jacobian[39m[34m(self, tape)[39m
+[32m    109[39m jac = np.array(jac)
+[32m    110[39m has_shape0: [38;5;28mbool[39m = [38;5;28mlen[39m(jac) > [32m0[39m
+[32m--> [39m[32m112[39m num_obs = [38;5;28mlen[39m([30;43mnp[39;49m[30;43m.[39;49m[30;43munique[39;49m[30;43m([39;49m[30;43mprocessed_data[39;49m[30;43m[[39;49m[30;43m"[39;49m[30;43mobs_indices[39;49m[30;43m"[39;49m[30;43m][39;49m[30;43m)[39;49m)
+[32m    114[39m rows = processed_data[[33m"[39m[33mobs_indices[39m[33m"[39m]
+[32m    115[39m cols = np.arange([38;5;28mlen[39m(rows), dtype=[38;5;28mint[39m)
+
+[36mFile [39m[32m~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\numpy\lib\_arraysetops_impl.py:296[39m, in [36munique[39m[34m(ar, return_index, return_inverse, return_counts, axis, equal_nan, sorted)[39m
+[32m    294[39m     [38;5;28;01mif[39;00m axis [38;5;129;01mis[39;00m [38;5;129;01mnot[39;00m [38;5;28;01mNone[39;00m:
+[32m    295[39m         normalize_axis_index(axis, ar.ndim)
+[32m--> [39m[32m296[39m     ret = [30;43m_unique1d[39;49m[30;43m([39;49m[30;43mar[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mreturn_index[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mreturn_inverse[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43mreturn_counts[39;49m[30;43m,[39;49m
+[32m    297[39m [30;43m                    [39;49m[30;43mequal_nan[39;49m[30;43m=[39;49m[30;43mequal_nan[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43minverse_shape[39;49m[30;43m=[39;49m[30;43mar[39;49m[30;43m.[39;49m[30;43mshape[39;49m[30;43m,[39;49m[30;43m [39;49m[30;43maxis[39;49m[30;43m=[39;49m[30;43;01mNone[39;49;00m[30;43m,[39;49m
+[32m    298[39m [30;43m                    [39;49m[30;43msorted[39;49m[30;43m=[39;49m[30;43msorted[39;49m[30;43m)[39;49m
+[32m    299[39m     [38;5;28;01mreturn[39;00m _unpack_tuple(ret)
+[32m    301[39m [38;5;66;03m# axis was specified and not None[39;00m
+
+[36mFile [39m[32m~\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\numpy\lib\_arraysetops_impl.py:376[39m, in [36m_unique1d[39m[34m(ar, return_index, return_inverse, return_counts, equal_nan, inverse_shape, axis, sorted)[39m
+[32m    373[39m [38;5;28;01mif[39;00m (hash_unique := _unique_hash(ar_, equal_nan=equal_nan)) \
+[32m    374[39m     [38;5;129;01mis[39;00m [38;5;129;01mnot[39;00m [38;5;28mNotImplemented[39m:
+[32m    375[39m     [38;5;28;01mif[39;00m [38;5;28msorted[39m:
+[32m--> [39m[32m376[39m         [30;43mhash_unique[39;49m[30;43m.[39;49m[30;43msort[39;49m[30;43m([39;49m[30;43m)[39;49m
+[32m    377[39m     [38;5;66;03m# We wrap the result back in case it was a subclass of numpy.ndarray.[39;00m
+[32m    378[39m     [38;5;28;01mreturn[39;00m (conv.wrap(hash_unique),)
+
+[31mKeyboardInterrupt[39m: 

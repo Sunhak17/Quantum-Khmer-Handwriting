@@ -32,11 +32,6 @@ def prepare_image(image_bytes, img_height=IMG_HEIGHT, img_width=IMG_WIDTH, max_a
 
     crop_h, crop_w = cropped.shape[:2]
 
-    # Training renders have a bounding-box aspect ratio of ~1.3 (median) and rarely
-    # exceed ~2.0. Trim the excess of an overly long axis (centered) so the resize
-    # below is driven by the character's actual extent, not by stray spread on one
-    # axis -- padding the short axis instead would leave the scale factor unchanged
-    # and not help, since the long axis would still dominate the fit.
     if crop_w > crop_h * max_aspect_ratio:
         target_w = max(1, round(crop_h * max_aspect_ratio))
         excess = crop_w - target_w

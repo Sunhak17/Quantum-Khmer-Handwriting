@@ -3,13 +3,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 DATA_DIR = ROOT / "data"
-RAW_DIR = DATA_DIR / "1_raw"
-CLEANED_DIR = DATA_DIR / "2_cleaned"
-SYNTH_DIR = DATA_DIR / "synthetic_alphabet"
-READY_DIR = DATA_DIR / "3_ready" / "cnn_alphabet"
+RAW_DIR = DATA_DIR / "raw"
+CLEANED_DIR = DATA_DIR / "cleaned"
+SYNTH_DIR = DATA_DIR / "synthetic"
+PROCESSED_DIR = DATA_DIR / "processed"
+FEATURES_DIR = DATA_DIR / "features"
 
-CLASSICAL_MODELS_DIR = ROOT / "models" / "classical"
-QUANTUM_MODELS_DIR = ROOT / "models" / "quantum"
+MODELS_DIR = ROOT / "models"
+LABEL_MAP_PATH = MODELS_DIR / "label_map.json"
+CLASSICAL_MODELS_DIR = MODELS_DIR / "classical"
+QUANTUM_MODELS_DIR = MODELS_DIR / "quantum"
+BASELINE_CNN_PATH = CLASSICAL_MODELS_DIR / "cnn_baseline.pt"
 
 QUBIT_SIZES = [6, 8, 12, 16]
 IMG_HEIGHT = 32
