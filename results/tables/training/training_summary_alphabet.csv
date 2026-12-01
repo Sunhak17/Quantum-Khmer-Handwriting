@@ -2,3 +2,4 @@ qubits,layers,n_classes,best_epoch,best_val_accuracy,test_accuracy
 6,10,33,18,0.8737,0.8712
 8,10,33,22,0.8914,0.8939
 12,10,33,3,0.8662,0.8636
+16,6,33,2,0.8561,0.8258

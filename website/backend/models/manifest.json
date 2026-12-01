@@ -1,5 +1,5 @@
 {
-  "exported_at": "2026-11-28T11:51:24.190304+00:00",
+  "exported_at": "2026-12-01T06:57:39.522161+00:00",
   "qubit_counts": {
     "6": {
       "n_classes": 33,
@@ -15,6 +15,11 @@
       "n_classes": 33,
       "val_accuracy": 0.8662,
       "test_accuracy": 0.8636
+    },
+    "16": {
+      "n_classes": 33,
+      "val_accuracy": 0.8561,
+      "test_accuracy": 0.8258
     }
   },
   "classical_baseline": {
