@@ -1,7 +1,6 @@
 import type { QubitOption } from '../types'
 
-const QUBIT_SIZES = [4, 6, 8] as const
-const SUBSET_16_RANGE = 'ក–ត'
+const QUBIT_SIZES = [6, 8, 12, 16] as const
 
 interface QubitSelectorProps {
   options: QubitOption[]
@@ -11,9 +10,6 @@ interface QubitSelectorProps {
 
 function describeClasses(nClasses: number | null | undefined) {
   if (!nClasses) return null
-  if (nClasses === 16) {
-    return `Knows only the first 16 consonants (${SUBSET_16_RANGE}).`
-  }
   return `Knows all ${nClasses} characters.`
 }
 

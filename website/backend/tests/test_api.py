@@ -32,14 +32,14 @@ def test_qubit_options():
     response = client.get("/api/qubit-options")
     assert response.status_code == 200
     options = response.json()
-    assert {o["n_qubits"] for o in options} == {4, 6, 8}
+    assert {o["n_qubits"] for o in options} == {6, 8, 12, 16}
     for option in options:
         assert "ready" in option
         assert "n_classes" in option
 
 
 def test_predict_contract():
-    payload = {"image": _sample_drawing_data_url(), "n_qubits": 4}
+    payload = {"image": _sample_drawing_data_url(), "n_qubits": 6}
     response = client.post("/api/predict", json=payload)
 
     if response.status_code == 400:

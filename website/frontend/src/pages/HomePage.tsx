@@ -22,7 +22,7 @@ export default function HomePage({ onPredicted }: HomePageProps) {
   const [hasDrawing, setHasDrawing] = useState(false)
   const [hasUpload, setHasUpload] = useState(false)
   const [qubitOptions, setQubitOptions] = useState<QubitOption[]>([])
-  const [nQubits, setNQubits] = useState(4)
+  const [nQubits, setNQubits] = useState(6)
   const [result, setResult] = useState<PredictResult | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)

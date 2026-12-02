@@ -1,12 +1,1 @@
-# Datasets and research-tree trained models 
 /data/
-/models/
-
-# Python
-__pycache__/
-*.pyc
-.ipynb_checkpoints/
-
-# Node / frontend build output (website/frontend/dist/ IS committed -- Render serves it
-# directly from the backend, no Node needed on the host)
-node_modules/
