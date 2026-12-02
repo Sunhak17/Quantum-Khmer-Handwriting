@@ -2,3 +2,4 @@ qubits,n_images,n_characters,random_guess,quantum_accuracy,classical_accuracy
 6,15,10,0.0303,0.4,0.6
 8,15,10,0.0303,0.4,0.6
 12,15,10,0.0303,0.4,0.6
+16,15,10,0.0303,0.6,0.6

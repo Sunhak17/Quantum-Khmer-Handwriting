@@ -5,7 +5,6 @@ from pennylane import numpy as pnp
 N_LAYERS = 10
 REUPLOAD_MAX_QUBITS = 4
 
-
 def default_reupload(n_qubits):
     return n_qubits <= REUPLOAD_MAX_QUBITS
 

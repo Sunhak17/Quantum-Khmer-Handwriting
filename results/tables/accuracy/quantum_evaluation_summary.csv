@@ -2,3 +2,4 @@ qubits,accuracy,correct_avg_confidence,wrong_avg_confidence,calibration_gap
 6,0.8611,0.9552,0.7838,0.1714
 8,0.8864,0.9573,0.7776,0.1797
 12,0.8535,0.9479,0.7261,0.2218
+16,0.8207,0.9299,0.6747,0.2552

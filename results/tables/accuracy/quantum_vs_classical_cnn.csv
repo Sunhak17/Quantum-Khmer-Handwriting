@@ -2,3 +2,4 @@ qubits,quantum_accuracy,classical_cnn_accuracy,quantum_macro_f1,classical_cnn_ma
 6,0.8611,0.9192,0.86,0.9192
 8,0.8864,0.9192,0.8847,0.9192
 12,0.8535,0.9192,0.8512,0.9192
+16,0.8207,0.9192,0.8114,0.9192
