@@ -3,7 +3,6 @@ import binascii
 import io
 import json
 import logging
-import sys
 import time
 
 import numpy as np
@@ -11,12 +10,10 @@ import torch
 from pennylane import numpy as pnp
 from PIL import Image
 
-import config
-
-sys.path.insert(0, str(config.ROOT / "src"))
-from cnn_model import CnnFeatureExtractor
-from preprocess import prepare_image
-from quantum_model import apply_head, make_qnode
+import config  # also puts the repo root on sys.path, so `src` imports as a package
+from src.cnn_model import CnnFeatureExtractor
+from src.preprocess import prepare_image
+from src.quantum_model import apply_head, make_qnode
 
 BASELINE_FEATURES = 64
 

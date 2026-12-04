@@ -1,21 +1,21 @@
 import { forwardRef, useImperativeHandle, useRef, useState } from 'react'
 
+import { DEFAULT_MAX_IMAGE_BYTES, formatBytes } from '../api/client'
+
 export interface UploadImageHandle {
   getDataUrl: () => string
   clear: () => void
 }
 
-// Matches the backend's MAX_IMAGE_BYTES default; checked here so users get the message
-// before uploading.
-const MAX_UPLOAD_BYTES = 5 * 1024 * 1024
-
 interface UploadImageProps {
   onImageChange: (hasImage: boolean) => void
   disabled?: boolean
+  // From the backend's /api/limits, so users see the message before uploading.
+  maxBytes?: number
 }
 
 const UploadImage = forwardRef<UploadImageHandle, UploadImageProps>(function UploadImage(
-  { onImageChange, disabled = false },
+  { onImageChange, disabled = false, maxBytes = DEFAULT_MAX_IMAGE_BYTES },
   ref,
 ) {
   const [preview, setPreview] = useState<string | null>(null)
@@ -34,8 +34,8 @@ const UploadImage = forwardRef<UploadImageHandle, UploadImageProps>(function Upl
 
   const handleFile = (file: File | undefined) => {
     if (disabled || !file) return
-    if (file.size > MAX_UPLOAD_BYTES) {
-      setFileError(`That file is ${(file.size / (1024 * 1024)).toFixed(1)} MB. The limit is 5 MB.`)
+    if (file.size > maxBytes) {
+      setFileError(`That file is ${formatBytes(file.size)}. The limit is ${formatBytes(maxBytes)}.`)
       if (inputRef.current) inputRef.current.value = ''
       return
     }

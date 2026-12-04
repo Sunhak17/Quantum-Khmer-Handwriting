@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-import { fetchQubitOptions, predict as predictApi } from '../api/client'
+import { DEFAULT_MAX_IMAGE_BYTES, fetchMaxImageBytes, fetchQubitOptions, predict as predictApi } from '../api/client'
 import DrawCanvas from '../components/DrawCanvas'
 import type { DrawCanvasHandle } from '../components/DrawCanvas'
 import QubitSelector from '../components/QubitSelector'
@@ -22,6 +22,8 @@ export default function HomePage({ onPredicted }: HomePageProps) {
   const [hasDrawing, setHasDrawing] = useState(false)
   const [hasUpload, setHasUpload] = useState(false)
   const [qubitOptions, setQubitOptions] = useState<QubitOption[]>([])
+  const [optionsError, setOptionsError] = useState<string | null>(null)
+  const [maxImageBytes, setMaxImageBytes] = useState(DEFAULT_MAX_IMAGE_BYTES)
   const [nQubits, setNQubits] = useState<number | null>(null)
   const [result, setResult] = useState<PredictResult | null>(null)
   const [resultQubits, setResultQubits] = useState<number | null>(null)
@@ -39,7 +41,7 @@ export default function HomePage({ onPredicted }: HomePageProps) {
     setError(null)
   }
 
-  useEffect(() => {
+  const loadQubitOptions = () => {
     fetchQubitOptions()
       .then((options) => {
         setQubitOptions(options)
@@ -51,7 +53,12 @@ export default function HomePage({ onPredicted }: HomePageProps) {
             : (firstReady?.n_qubits ?? null),
         )
       })
-      .catch((e: Error) => setError(e.message))
+      .catch((e: Error) => setOptionsError(e.message))
+  }
+
+  useEffect(() => {
+    loadQubitOptions()
+    fetchMaxImageBytes().then(setMaxImageBytes)
   }, [])
 
   useEffect(() => {
@@ -101,7 +108,17 @@ export default function HomePage({ onPredicted }: HomePageProps) {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <section>
           <h2 className="mb-2 text-sm font-semibold text-slate-600">Qubit count</h2>
-          <QubitSelector options={qubitOptions} value={nQubits} onChange={setNQubits} disabled={loading} />
+          <QubitSelector
+            options={qubitOptions}
+            value={nQubits}
+            onChange={setNQubits}
+            disabled={loading}
+            loadError={optionsError}
+            onRetry={() => {
+              setOptionsError(null)
+              loadQubitOptions()
+            }}
+          />
 
           <div className="mb-2 flex w-fit rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs font-medium">
             <button
@@ -129,7 +146,12 @@ export default function HomePage({ onPredicted }: HomePageProps) {
           {mode === 'draw' ? (
             <DrawCanvas ref={canvasHandleRef} onDrawingChange={setHasDrawing} disabled={loading} />
           ) : (
-            <UploadImage ref={uploadHandleRef} onImageChange={setHasUpload} disabled={loading} />
+            <UploadImage
+              ref={uploadHandleRef}
+              onImageChange={setHasUpload}
+              disabled={loading}
+              maxBytes={maxImageBytes}
+            />
           )}
           <div className="mt-3 flex gap-2">
             <button

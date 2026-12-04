@@ -2,6 +2,28 @@ import type { PredictResult, QubitOption } from "../types";
 
 const API_BASE = import.meta.env.VITE_API_URL ?? "";
 
+// Used until /api/limits answers, and if it can't be reached. Matches the backend default.
+export const DEFAULT_MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+
+export async function fetchMaxImageBytes(): Promise<number> {
+  try {
+    const r = await fetch(`${API_BASE}/api/limits`);
+    if (!r.ok) return DEFAULT_MAX_IMAGE_BYTES;
+    const body = (await r.json()) as { max_image_bytes?: unknown };
+    return typeof body.max_image_bytes === "number" && body.max_image_bytes > 0
+      ? body.max_image_bytes
+      : DEFAULT_MAX_IMAGE_BYTES;
+  } catch {
+    return DEFAULT_MAX_IMAGE_BYTES;
+  }
+}
+
+export function formatBytes(n: number): string {
+  const mb = n / (1024 * 1024);
+  if (mb >= 1) return `${Number(mb.toFixed(1))} MB`;
+  return `${Number((n / 1024).toFixed(1))} KB`;
+}
+
 export async function fetchQubitOptions(): Promise<QubitOption[]> {
   try {
     const r = await fetch(`${API_BASE}/api/qubit-options`);

@@ -10,8 +10,11 @@ ROOT = Path(__file__).resolve().parents[2]
 BACKEND_DIR = Path(__file__).resolve().parent
 BACKEND_MODELS_DIR = BACKEND_DIR / "models"
 
-sys.path.insert(0, str(ROOT))
-from src import config as _shared_config
+# The backend runs from website/backend, so the repo root (which holds the shared `src`
+# package) is not importable by default. This is the one place that adds it.
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from src import config as _shared_config  # noqa: E402
 
 IMG_HEIGHT = _shared_config.IMG_HEIGHT
 IMG_WIDTH = _shared_config.IMG_WIDTH

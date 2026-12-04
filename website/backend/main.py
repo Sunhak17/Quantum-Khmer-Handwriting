@@ -7,7 +7,7 @@ from fastapi.staticfiles import StaticFiles
 
 import config
 import inference
-from schemas import HealthResponse, ModelInfo, PredictRequest, PredictResponse, QubitOption
+from schemas import HealthResponse, Limits, ModelInfo, PredictRequest, PredictResponse, QubitOption
 
 
 @asynccontextmanager
@@ -100,6 +100,12 @@ def health():
 @app.get("/api/qubit-options", response_model=list[QubitOption])
 def qubit_options():
     return inference.available_qubit_options()
+
+
+@app.get("/api/limits", response_model=Limits)
+def limits():
+    # The frontend checks uploads against this, so the limit is set in one place (config.py).
+    return {"max_image_bytes": config.MAX_IMAGE_BYTES}
 
 
 @app.get("/api/model-info", response_model=ModelInfo)

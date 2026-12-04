@@ -1,10 +1,36 @@
 import { useEffect, useState } from 'react'
 
-import type { HistoryEntry } from './types'
+import type { HistoryEntry, TopPrediction } from './types'
 
 const STORAGE_KEY = 'khmer-hwr:history:v1'
 // Each entry carries a small 32x32 PNG, so this stays well under the ~5 MB localStorage quota.
 const MAX_ENTRIES = 100
+
+const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
+const isStr = (v: unknown): v is string => typeof v === 'string'
+
+// Saved entries can come from an older version of the app or be edited by hand, so check every
+// field the History page and CSV export read before trusting one.
+function isHistoryEntry(v: unknown): v is HistoryEntry {
+  if (typeof v !== 'object' || v === null) return false
+  const e = v as Record<string, unknown>
+  return (
+    isStr(e.id) &&
+    isStr(e.prediction) &&
+    isNum(e.confidence) &&
+    isStr(e.classical_prediction) &&
+    isNum(e.classical_confidence) &&
+    isNum(e.nQubits) &&
+    isStr(e.cleaned_image) &&
+    (e.createdAt === undefined || isStr(e.createdAt)) &&
+    Array.isArray(e.top_predictions) &&
+    e.top_predictions.every(
+      (t) => typeof t === 'object' && t !== null && isStr((t as TopPrediction).label) && isNum((t as TopPrediction).probability),
+    ) &&
+    Array.isArray(e.cnn_features) &&
+    e.cnn_features.every(isNum)
+  )
+}
 
 function loadHistory(): HistoryEntry[] {
   try {
@@ -12,10 +38,7 @@ function loadHistory(): HistoryEntry[] {
     if (!raw) return []
     const parsed: unknown = JSON.parse(raw)
     if (!Array.isArray(parsed)) return []
-    return parsed.filter(
-      (e): e is HistoryEntry =>
-        typeof e === 'object' && e !== null && typeof e.id === 'string' && typeof e.prediction === 'string',
-    )
+    return parsed.filter(isHistoryEntry)
   } catch {
     return []
   }

@@ -1,19 +1,19 @@
 import json
 import sys
-from pathlib import Path
 
 import numpy as np
 from pennylane import numpy as pnp
 from sklearn.metrics import classification_report
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from quantum_model import apply_head, make_qnode
-from metrics import report_table
-
-ROOT = Path(__file__).resolve().parents[1]
-FEATURES_DIR = ROOT / "data" / "features"
-QUANTUM_MODELS_DIR = ROOT / "models" / "quantum"
-LABEL_MAP_PATH = ROOT / "models" / "label_map.json"
+# Run as `python -m src.evaluation 6 8 12` from the repo root.
+try:
+    from .config import FEATURES_DIR, LABEL_MAP_PATH, QUANTUM_MODELS_DIR
+    from .metrics import report_table
+    from .quantum_model import apply_head, make_qnode
+except ImportError:
+    from config import FEATURES_DIR, LABEL_MAP_PATH, QUANTUM_MODELS_DIR
+    from metrics import report_table
+    from quantum_model import apply_head, make_qnode
 
 def load_label_map():
     label_map = json.loads(LABEL_MAP_PATH.read_text(encoding="utf-8"))

@@ -5,9 +5,30 @@ interface QubitSelectorProps {
   value: number | null
   onChange: (n: number) => void
   disabled?: boolean
+  loadError?: string | null
+  onRetry?: () => void
 }
 
-export default function QubitSelector({ options, value, onChange, disabled = false }: QubitSelectorProps) {
+export default function QubitSelector({
+  options,
+  value,
+  onChange,
+  disabled = false,
+  loadError = null,
+  onRetry,
+}: QubitSelectorProps) {
+  if (loadError) {
+    return (
+      <div className="mb-4 flex items-center gap-3 text-xs text-rose-600">
+        <span>Couldn't load models.</span>
+        {onRetry && (
+          <button onClick={onRetry} className="font-medium text-slate-600 underline hover:text-slate-800">
+            Retry
+          </button>
+        )}
+      </div>
+    )
+  }
   if (options.length === 0) {
     return <p className="mb-4 text-xs text-slate-400">Loading models…</p>
   }
