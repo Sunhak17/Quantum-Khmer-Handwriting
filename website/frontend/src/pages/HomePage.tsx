@@ -24,6 +24,7 @@ export default function HomePage({ onPredicted }: HomePageProps) {
   const [qubitOptions, setQubitOptions] = useState<QubitOption[]>([])
   const [nQubits, setNQubits] = useState(6)
   const [result, setResult] = useState<PredictResult | null>(null)
+  const [resultQubits, setResultQubits] = useState(6)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -55,12 +56,14 @@ export default function HomePage({ onPredicted }: HomePageProps) {
     const image =
       mode === 'draw' ? canvasHandleRef.current?.getDataUrl() : uploadHandleRef.current?.getDataUrl()
     if (!image) return
+    const predictedQubits = nQubits
     setLoading(true)
     setError(null)
-    predictApi(image, nQubits)
+    predictApi(image, predictedQubits)
       .then((data) => {
         setResult(data)
-        onPredicted(data, nQubits)
+        setResultQubits(predictedQubits)
+        onPredicted(data, predictedQubits)
       })
       .catch((e: Error) => setError(e.message))
       .finally(() => setLoading(false))
@@ -82,7 +85,8 @@ export default function HomePage({ onPredicted }: HomePageProps) {
           <div className="mb-2 flex w-fit rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs font-medium">
             <button
               onClick={() => switchMode('draw')}
-              className={`rounded-md px-3 py-1 ${
+              disabled={loading}
+              className={`rounded-md px-3 py-1 disabled:cursor-not-allowed disabled:opacity-40 ${
                 mode === 'draw' ? 'bg-white text-slate-800 shadow-sm' : 'text-slate-500'
               }`}
             >
@@ -90,7 +94,8 @@ export default function HomePage({ onPredicted }: HomePageProps) {
             </button>
             <button
               onClick={() => switchMode('upload')}
-              className={`rounded-md px-3 py-1 ${
+              disabled={loading}
+              className={`rounded-md px-3 py-1 disabled:cursor-not-allowed disabled:opacity-40 ${
                 mode === 'upload' ? 'bg-white text-slate-800 shadow-sm' : 'text-slate-500'
               }`}
             >
@@ -101,14 +106,15 @@ export default function HomePage({ onPredicted }: HomePageProps) {
             {mode === 'draw' ? 'Draw a Khmer letter' : 'Upload a Khmer letter'}
           </h2>
           {mode === 'draw' ? (
-            <DrawCanvas ref={canvasHandleRef} onDrawingChange={setHasDrawing} />
+            <DrawCanvas ref={canvasHandleRef} onDrawingChange={setHasDrawing} disabled={loading} />
           ) : (
-            <UploadImage ref={uploadHandleRef} onImageChange={setHasUpload} />
+            <UploadImage ref={uploadHandleRef} onImageChange={setHasUpload} disabled={loading} />
           )}
           <div className="mt-3 flex gap-2">
             <button
               onClick={clearCanvas}
-              className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50"
+              disabled={loading}
+              className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
             >
               Clear
             </button>
@@ -117,12 +123,12 @@ export default function HomePage({ onPredicted }: HomePageProps) {
               disabled={!hasContent || loading}
               className="rounded-lg bg-red-500 px-4 py-2 text-sm font-medium text-white hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-40"
             >
-              {loading ? 'Predicting…' : 'Predict'}
+              {loading ? 'Predicting' : 'Predict'}
             </button>
           </div>
         </section>
 
-        <ResultPanel result={result} nQubits={nQubits} />
+        <ResultPanel result={result} nQubits={resultQubits} />
       </div>
     </main>
   )

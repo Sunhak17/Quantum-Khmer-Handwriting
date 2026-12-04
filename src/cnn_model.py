@@ -13,7 +13,6 @@ IMG_HEIGHT, IMG_WIDTH = _config.IMG_HEIGHT, _config.IMG_WIDTH
 FEATURE_TEMPERATURE = 16.0
 _FLAT_SIZE = 16 * (IMG_HEIGHT // 4) * (IMG_WIDTH // 4)
 
-
 class CnnFeatureExtractor(nn.Module):
     def __init__(self, n_features, n_classes):
         super().__init__()

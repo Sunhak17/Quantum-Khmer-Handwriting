@@ -27,14 +27,11 @@ _CNN_CACHE = {}
 _QUANTUM_CACHE = {}
 _BASELINE_CACHE = {}
 
-
 def _feature_extractor_path(n_qubits):
     return config.QUANTUM_MODELS_DIR / f"{n_qubits}q" / "feature_extractor.pt"
 
-
 def _quantum_path(n_qubits):
     return config.QUANTUM_MODELS_DIR / f"{n_qubits}q" / "best.npz"
-
 
 def load_label_map():
     if "map" not in _LABEL_MAP_CACHE:
@@ -46,13 +43,11 @@ def load_label_map():
             _LABEL_MAP_CACHE["map"] = {v: k for k, v in label_map.items()}
     return _LABEL_MAP_CACHE["map"]
 
-
 def get_label_map(n_qubits):
     id_to_label = load_label_map()
     if id_to_label is None or not _feature_extractor_path(n_qubits).exists():
         return None
     return id_to_label
-
 
 def load_cnn(path, n_features, n_classes):
     if not path.exists():
@@ -61,7 +56,6 @@ def load_cnn(path, n_features, n_classes):
     model.load_state_dict(torch.load(path, map_location="cpu"))
     model.eval()
     return model
-
 
 def get_cnn_model(n_qubits):
     if n_qubits not in _CNN_CACHE:
@@ -72,14 +66,12 @@ def get_cnn_model(n_qubits):
         )
     return _CNN_CACHE[n_qubits]
 
-
 def get_baseline_model():
     if "baseline" not in _BASELINE_CACHE:
         id_to_label = load_label_map()
         model = None if id_to_label is None else load_cnn(config.BASELINE_CNN_PATH, BASELINE_FEATURES, len(id_to_label))
         _BASELINE_CACHE["baseline"] = None if model is None else (model, id_to_label)
     return _BASELINE_CACHE["baseline"]
-
 
 def get_quantum_model(n_qubits):
     if n_qubits not in _QUANTUM_CACHE:
@@ -175,7 +167,6 @@ def predict_drawing(image_data_url, n_qubits):
         "classical_prediction": classical_label,
         "classical_confidence": classical_confidence,
     }
-
 
 def prepared_image_to_data_url(image_array):
     img = Image.fromarray((image_array * 255).astype(np.uint8), mode="L")

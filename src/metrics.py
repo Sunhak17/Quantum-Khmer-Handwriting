@@ -1,9 +1,7 @@
 import pandas as pd
 
-
 def accuracy_from_logits(logits, labels):
     return float((logits.argmax(dim=1) == labels).float().mean())
-
 
 def classification_report_rows(report):
     return [
@@ -11,7 +9,6 @@ def classification_report_rows(report):
          "f1-score": round(m["f1-score"], 4), "support": int(m["support"])}
         for cls, m in report.items() if cls != "accuracy" and isinstance(m, dict)
     ]
-
 
 def report_table(report):
     classes = [cls for cls in report if cls not in ("accuracy", "macro avg", "weighted avg")]

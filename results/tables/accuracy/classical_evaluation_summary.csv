@@ -1,2 +1,2 @@
 model,accuracy,macro_precision,macro_recall,macro_f1
-baseline,0.9293,0.9341,0.9293,0.9291
+baseline,0.904,0.9092,0.904,0.9033
