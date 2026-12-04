@@ -1,23 +1,21 @@
-import { useState } from 'react'
 import { Route, Routes } from 'react-router-dom'
 
 import NavBar from './components/NavBar'
+import { usePersistentHistory } from './history'
 import HistoryPage from './pages/HistoryPage'
 import HomePage from './pages/HomePage'
-import type { HistoryEntry, PredictResult } from './types'
+import type { PredictResult } from './types'
 
 export default function App() {
-  const [history, setHistory] = useState<HistoryEntry[]>([])
+  const { history, add, clear } = usePersistentHistory()
 
   const addHistoryEntry = (data: PredictResult, nQubits: number) => {
-    setHistory((h) => [
-      {
-        ...data,
-        id: crypto.randomUUID(),
-        nQubits,
-      },
-      ...h,
-    ])
+    add({
+      ...data,
+      id: crypto.randomUUID(),
+      nQubits,
+      createdAt: new Date().toISOString(),
+    })
   }
 
   return (
@@ -25,12 +23,7 @@ export default function App() {
       <NavBar />
       <Routes>
         <Route path="/" element={<HomePage onPredicted={addHistoryEntry} />} />
-        <Route
-          path="/history"
-          element={
-            <HistoryPage entries={history} onClear={() => setHistory([])} />
-          }
-        />
+        <Route path="/history" element={<HistoryPage entries={history} onClear={clear} />} />
       </Routes>
     </div>
   )

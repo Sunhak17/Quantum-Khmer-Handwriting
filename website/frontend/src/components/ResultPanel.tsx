@@ -1,4 +1,6 @@
 import type { PredictResult } from '../types'
+import QubitAngles from './QubitAngles'
+import TopPredictions from './TopPredictions'
 
 interface PredictionCardProps {
   title: string
@@ -45,7 +47,7 @@ function PredictionCard({ title, label, confidence, accent }: PredictionCardProp
 
 interface ResultPanelProps {
   result: PredictResult | null
-  nQubits: number
+  nQubits: number | null
 }
 
 export default function ResultPanel({ result, nQubits }: ResultPanelProps) {
@@ -66,14 +68,16 @@ export default function ResultPanel({ result, nQubits }: ResultPanelProps) {
             accent="slate"
           />
           <PredictionCard
-            title={`Quantum Model · ${nQubits} Qubits`}
+            title={`Quantum Model · ${nQubits ?? result.cnn_features.length} Qubits`}
             label={result.prediction}
             confidence={result.confidence}
             accent="red"
           />
-          <p className="text-xs text-slate-400">
-            Shows only the top prediction. Confidence = how sure the model is.
-          </p>
+          <div className="space-y-6 rounded-2xl border border-slate-200 p-6">
+            <TopPredictions predictions={result.top_predictions} />
+            <QubitAngles angles={result.cnn_features} />
+          </div>
+          <p className="text-xs text-slate-400">Confidence = how sure the model is about its answer.</p>
         </div>
       )}
     </section>

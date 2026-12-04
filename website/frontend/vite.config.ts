@@ -9,7 +9,8 @@ export default defineConfig(({ mode }) => {
     plugins: [react(), tailwindcss()],
     server: {
       proxy: {
-        '/api': env.VITE_BACKEND_URL || 'http://127.0.0.1:8000',
+        // Dev only: forwards /api to the backend. Same variable the app reads in client.ts.
+        '/api': env.VITE_API_URL || 'http://127.0.0.1:8000',
       },
     },
   }
