@@ -34,34 +34,3 @@ def report_table(report):
     ])
 
     return pd.concat([summary, best5, worst5], ignore_index=True)[["section", "class", "precision", "recall", "f1-score", "support"]]
-
-
-def print_accuracy_report(report, model_name, confidence=None):
-    width = 64
-    print("=" * width)
-    print(f"{model_name.upper()} ACCURACY: {report['accuracy'] * 100:.2f}%")
-    print("=" * width)
-    print(report_table(report).to_string(index=False))
-    if confidence is not None:
-        print("-" * width)
-        print("CONFIDENCE CALIBRATION")
-        print(f"Correct-prediction avg confidence: {confidence['correct_avg_confidence']:.2f}")
-        print(f"Wrong-prediction avg confidence:   {confidence['wrong_avg_confidence']:.2f}")
-        print(f"Calibration gap:                   {confidence['calibration_gap']:.2f}")
-    print("=" * width)
-
-
-def model_comparison_table(report_paths, qubits):
-    rows = []
-    for name, path in report_paths.items():
-        df = pd.read_csv(path)
-        macro = df[df["class"] == "macro avg"].iloc[0]
-        rows.append({
-            "Model": name,
-            "Precision": round(macro["precision"], 3),
-            "Recall": round(macro["recall"], 3),
-            "Accuracy": round(macro["recall"], 3),
-            "F1-Score": round(macro["f1-score"], 3),
-            "Qubits": qubits.get(name, "N/A"),
-        })
-    return pd.DataFrame(rows)
