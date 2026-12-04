@@ -5,6 +5,43 @@ interface DrawHistoryProps {
   onClear: () => void
 }
 
+function csvCell(value: string) {
+  return `"${value.replace(/"/g, '""')}"`
+}
+
+function toCsv(entries: HistoryEntry[]) {
+  const header = [
+    'created_at',
+    'n_qubits',
+    'quantum_prediction',
+    'quantum_confidence',
+    'classical_prediction',
+    'classical_confidence',
+    'quantum_top5',
+  ]
+  const rows = entries.map((e) => [
+    e.createdAt ?? '',
+    String(e.nQubits),
+    e.prediction,
+    e.confidence.toFixed(4),
+    e.classical_prediction,
+    e.classical_confidence.toFixed(4),
+    e.top_predictions.map((t) => `${t.label}:${t.probability.toFixed(4)}`).join(' '),
+  ])
+  return [header, ...rows].map((row) => row.map(csvCell).join(',')).join('\n')
+}
+
+function downloadCsv(entries: HistoryEntry[]) {
+  // Leading BOM so Excel opens the Khmer characters as UTF-8.
+  const blob = new Blob(['\uFEFF' + toCsv(entries)], { type: 'text/csv;charset=utf-8;' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = 'prediction_history.csv'
+  a.click()
+  URL.revokeObjectURL(url)
+}
+
 export default function DrawHistory({ entries, onClear }: DrawHistoryProps) {
   if (entries.length === 0) return null
 
@@ -14,12 +51,22 @@ export default function DrawHistory({ entries, onClear }: DrawHistoryProps) {
         <h2 className="text-sm font-semibold text-slate-600">
           Already drawn ({entries.length})
         </h2>
-        <button
-          onClick={onClear}
-          className="text-xs font-medium text-slate-400 hover:text-slate-600"
-        >
-          Clear history
-        </button>
+        <div className="flex gap-3">
+          <button
+            onClick={() => downloadCsv(entries)}
+            className="text-xs font-medium text-slate-400 hover:text-slate-600"
+          >
+            Export CSV
+          </button>
+          <button
+            onClick={() => {
+              if (window.confirm('Clear all saved predictions?')) onClear()
+            }}
+            className="text-xs font-medium text-slate-400 hover:text-slate-600"
+          >
+            Clear history
+          </button>
+        </div>
       </div>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {entries.map((entry) => (

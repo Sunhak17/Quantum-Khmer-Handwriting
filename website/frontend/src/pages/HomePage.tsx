@@ -22,9 +22,9 @@ export default function HomePage({ onPredicted }: HomePageProps) {
   const [hasDrawing, setHasDrawing] = useState(false)
   const [hasUpload, setHasUpload] = useState(false)
   const [qubitOptions, setQubitOptions] = useState<QubitOption[]>([])
-  const [nQubits, setNQubits] = useState(6)
+  const [nQubits, setNQubits] = useState<number | null>(null)
   const [result, setResult] = useState<PredictResult | null>(null)
-  const [resultQubits, setResultQubits] = useState(6)
+  const [resultQubits, setResultQubits] = useState<number | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -41,9 +41,30 @@ export default function HomePage({ onPredicted }: HomePageProps) {
 
   useEffect(() => {
     fetchQubitOptions()
-      .then(setQubitOptions)
+      .then((options) => {
+        setQubitOptions(options)
+        // Default to the smallest model that is actually ready to serve.
+        const firstReady = options.find((o) => o.ready)
+        setNQubits((current) =>
+          current !== null && options.some((o) => o.ready && o.n_qubits === current)
+            ? current
+            : (firstReady?.n_qubits ?? null),
+        )
+      })
       .catch((e: Error) => setError(e.message))
   }, [])
+
+  useEffect(() => {
+    if (mode !== 'draw') return
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && !e.shiftKey && e.key.toLowerCase() === 'z' && !loading) {
+        e.preventDefault()
+        canvasHandleRef.current?.undo()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [mode, loading])
 
   const clearCanvas = () => {
     canvasHandleRef.current?.clear()
@@ -55,7 +76,7 @@ export default function HomePage({ onPredicted }: HomePageProps) {
   const runPredict = () => {
     const image =
       mode === 'draw' ? canvasHandleRef.current?.getDataUrl() : uploadHandleRef.current?.getDataUrl()
-    if (!image) return
+    if (!image || nQubits === null) return
     const predictedQubits = nQubits
     setLoading(true)
     setError(null)
@@ -80,7 +101,7 @@ export default function HomePage({ onPredicted }: HomePageProps) {
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <section>
           <h2 className="mb-2 text-sm font-semibold text-slate-600">Qubit count</h2>
-          <QubitSelector options={qubitOptions} value={nQubits} onChange={setNQubits} />
+          <QubitSelector options={qubitOptions} value={nQubits} onChange={setNQubits} disabled={loading} />
 
           <div className="mb-2 flex w-fit rounded-lg border border-slate-200 bg-slate-50 p-0.5 text-xs font-medium">
             <button
@@ -118,9 +139,19 @@ export default function HomePage({ onPredicted }: HomePageProps) {
             >
               Clear
             </button>
+            {mode === 'draw' && (
+              <button
+                onClick={() => canvasHandleRef.current?.undo()}
+                disabled={!hasDrawing || loading}
+                title="Undo last stroke (Ctrl/⌘+Z)"
+                className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                Undo
+              </button>
+            )}
             <button
               onClick={runPredict}
-              disabled={!hasContent || loading}
+              disabled={!hasContent || loading || nQubits === null}
               className="rounded-lg bg-red-500 px-4 py-2 text-sm font-medium text-white hover:bg-red-600 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {loading ? 'Predicting' : 'Predict'}
