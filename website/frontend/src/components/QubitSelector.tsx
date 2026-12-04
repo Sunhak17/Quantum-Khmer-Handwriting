@@ -33,7 +33,12 @@ export default function QubitSelector({ options, value, onChange, disabled = fal
         ))}
       </div>
       {selected?.n_classes && (
-        <p className="mt-2 text-xs text-slate-500">Knows all {selected.n_classes} characters.</p>
+        <p className="mt-2 text-xs text-slate-500">
+          Knows all {selected.n_classes} characters
+          {selected.test_accuracy != null
+            ? ` · ${(selected.test_accuracy * 100).toFixed(1)}% accuracy on the test set.`
+            : '.'}
+        </p>
       )}
     </div>
   )
