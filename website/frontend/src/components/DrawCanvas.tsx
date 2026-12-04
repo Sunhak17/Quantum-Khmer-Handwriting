@@ -11,12 +11,13 @@ export interface DrawCanvasHandle {
 
 interface DrawCanvasProps {
   onDrawingChange: (hasDrawing: boolean) => void
+  disabled?: boolean
 }
 
 type DrawEvent = ReactMouseEvent<HTMLCanvasElement> | ReactTouchEvent<HTMLCanvasElement>
 
 const DrawCanvas = forwardRef<DrawCanvasHandle, DrawCanvasProps>(function DrawCanvas(
-  { onDrawingChange },
+  { onDrawingChange, disabled = false },
   ref,
 ) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -54,6 +55,7 @@ const DrawCanvas = forwardRef<DrawCanvasHandle, DrawCanvasProps>(function DrawCa
   }
 
   const startDraw = (e: DrawEvent) => {
+    if (disabled) return
     e.preventDefault()
     drawingRef.current = true
     const ctx = canvasRef.current?.getContext('2d')
@@ -83,12 +85,14 @@ const DrawCanvas = forwardRef<DrawCanvasHandle, DrawCanvasProps>(function DrawCa
   }
 
   return (
-    <div className="w-full max-w-160">
+    <div className="relative w-full max-w-160">
       <canvas
         ref={canvasRef}
         width={CANVAS_WIDTH}
         height={CANVAS_HEIGHT}
-        className="h-64 w-full touch-none rounded-xl border-2 border-dashed border-slate-300 bg-white"
+        className={`h-64 w-full touch-none rounded-xl border-2 border-dashed border-slate-300 bg-white ${
+          disabled ? 'cursor-not-allowed opacity-50' : ''
+        }`}
         onMouseDown={startDraw}
         onMouseMove={draw}
         onMouseUp={stopDraw}
@@ -97,6 +101,11 @@ const DrawCanvas = forwardRef<DrawCanvasHandle, DrawCanvasProps>(function DrawCa
         onTouchMove={draw}
         onTouchEnd={stopDraw}
       />
+      {disabled && (
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm font-medium text-slate-500">
+          Predicting…
+        </div>
+      )}
     </div>
   )
 })
