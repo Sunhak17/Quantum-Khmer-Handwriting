@@ -1,17 +1,14 @@
 import base64
 import io
-import sys
-from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
 from PIL import Image, ImageDraw
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-
-import config  # noqa: E402
-import inference  # noqa: E402
-from main import app  # noqa: E402
+# website/backend is put on sys.path by pytest.ini (pythonpath = .).
+import config
+import inference
+from main import app
 
 client = TestClient(app)
 
@@ -53,6 +50,12 @@ def test_qubit_options():
         assert "test_accuracy" in option
         if option["test_accuracy"] is not None:
             assert 0.0 <= option["test_accuracy"] <= 1.0
+
+
+def test_limits():
+    response = client.get("/api/limits")
+    assert response.status_code == 200
+    assert response.json() == {"max_image_bytes": config.MAX_IMAGE_BYTES}
 
 
 def test_model_info():

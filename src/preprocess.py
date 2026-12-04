@@ -1,13 +1,12 @@
-import importlib.util
-from pathlib import Path
-
 import cv2
 import numpy as np
 
-_spec = importlib.util.spec_from_file_location("_src_config", Path(__file__).resolve().parent / "config.py")
-_config = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(_config)
-IMG_HEIGHT, IMG_WIDTH = _config.IMG_HEIGHT, _config.IMG_WIDTH
+# Works both as part of the `src` package (backend: `from src.x import ...`) and as a plain
+# module when src/ itself is on sys.path (the notebooks: `from x import ...`).
+try:
+    from .config import IMG_HEIGHT, IMG_WIDTH
+except ImportError:
+    from config import IMG_HEIGHT, IMG_WIDTH
 
 
 def _decode_to_gray(image_bytes):
