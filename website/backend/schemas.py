@@ -47,5 +47,9 @@ class ModelInfo(BaseModel):
     classical_baseline: Optional[ModelAccuracy]
 
 
+class Limits(BaseModel):
+    max_image_bytes: int
+
+
 class HealthResponse(BaseModel):
     status: str

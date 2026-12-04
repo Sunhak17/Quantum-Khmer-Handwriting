@@ -1,14 +1,14 @@
-import importlib.util
 import math
-from pathlib import Path
 
 import torch
 import torch.nn as nn
 
-_spec = importlib.util.spec_from_file_location("_src_config", Path(__file__).resolve().parent / "config.py")
-_config = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(_config)
-IMG_HEIGHT, IMG_WIDTH = _config.IMG_HEIGHT, _config.IMG_WIDTH
+# Works both as part of the `src` package (backend: `from src.x import ...`) and as a plain
+# module when src/ itself is on sys.path (the notebooks: `from x import ...`).
+try:
+    from .config import IMG_HEIGHT, IMG_WIDTH
+except ImportError:
+    from config import IMG_HEIGHT, IMG_WIDTH
 
 FEATURE_TEMPERATURE = 16.0
 _FLAT_SIZE = 16 * (IMG_HEIGHT // 4) * (IMG_WIDTH // 4)
