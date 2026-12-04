@@ -2,6 +2,8 @@ export interface QubitOption {
   n_qubits: number
   ready: boolean
   n_classes: number | null
+  val_accuracy?: number | null
+  test_accuracy?: number | null
 }
 
 export interface TopPrediction {

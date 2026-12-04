@@ -12,6 +12,18 @@ export async function fetchQubitOptions(): Promise<QubitOption[]> {
   }
 }
 
+// FastAPI sends `detail` as a string for our own errors (400/413) and as a list of
+// validation errors for malformed requests (422).
+function errorMessage(detail: unknown, status: number): string {
+  if (typeof detail === "string" && detail) return detail;
+  if (Array.isArray(detail) && detail.length > 0) {
+    const first = detail[0] as { msg?: unknown };
+    if (typeof first?.msg === "string") return `Invalid request: ${first.msg}`;
+  }
+  if (status === 413) return "Image is too large.";
+  return `Prediction failed (HTTP ${status}).`;
+}
+
 export async function predict(
   image: string,
   nQubits: number,
@@ -23,7 +35,7 @@ export async function predict(
   });
   if (!r.ok) {
     const body = await r.json().catch(() => ({}));
-    throw new Error(body.detail || "prediction failed");
+    throw new Error(errorMessage(body.detail, r.status));
   }
   return r.json() as Promise<PredictResult>;
 }

@@ -26,7 +26,22 @@ QUANTUM_MODELS_DIR = BACKEND_MODELS_DIR / "quantum" if USE_BACKEND_BUNDLE else Q
 LABEL_MAP_PATH = BACKEND_MODELS_DIR / "label_map.json" if USE_BACKEND_BUNDLE else _shared_config.LABEL_MAP_PATH
 BASELINE_CNN_PATH = CLASSICAL_MODELS_DIR / "cnn_baseline.pt"
 
+MANIFEST_PATH = BACKEND_MODELS_DIR / "manifest.json"
+
 N_LAYERS_FALLBACK = 10
 TOP_K = 5
+
+# Request limits. A drawing from the canvas is ~10-30 KB; a phone photo is a few MB.
+MAX_IMAGE_BYTES = int(os.getenv("MAX_IMAGE_BYTES", 5 * 1024 * 1024))
+MAX_IMAGE_BASE64_CHARS = MAX_IMAGE_BYTES * 4 // 3 + 1024  # base64 overhead + "data:...;base64," prefix
+MAX_BODY_BYTES = MAX_IMAGE_BASE64_CHARS + 1024  # plus the rest of the JSON body
+def format_bytes(n):
+    return f"{n / (1024 * 1024):g} MB" if n >= 1024 * 1024 else f"{n / 1024:g} KB"
+
+
+MAX_IMAGE_PIXELS = int(os.getenv("MAX_IMAGE_PIXELS", 4096 * 4096))
+
+# Load every model at startup so the first prediction isn't slow. Set WARMUP_MODELS=0 to skip.
+WARMUP_MODELS = os.getenv("WARMUP_MODELS", "1") != "0"
 
 CORS_ORIGINS = [origin.strip() for origin in os.getenv("CORS_ORIGINS", "*").split(",")]
