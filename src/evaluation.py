@@ -5,7 +5,6 @@ import numpy as np
 from pennylane import numpy as pnp
 from sklearn.metrics import classification_report
 
-# Run as `python -m src.evaluation 6 8 12` from the repo root.
 try:
     from .config import FEATURES_DIR, LABEL_MAP_PATH, QUANTUM_MODELS_DIR
     from .metrics import report_table

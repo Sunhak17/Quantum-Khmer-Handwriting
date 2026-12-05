@@ -1,13 +1,10 @@
 import cv2
 import numpy as np
 
-# Works both as part of the `src` package (backend: `from src.x import ...`) and as a plain
-# module when src/ itself is on sys.path (the notebooks: `from x import ...`).
 try:
     from .config import IMG_HEIGHT, IMG_WIDTH
 except ImportError:
     from config import IMG_HEIGHT, IMG_WIDTH
-
 
 def _decode_to_gray(image_bytes):
     arr = np.frombuffer(image_bytes, dtype=np.uint8)

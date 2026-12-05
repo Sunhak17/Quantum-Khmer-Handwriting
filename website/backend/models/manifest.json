@@ -1,25 +1,25 @@
 {
-  "exported_at": "2026-12-04T14:55:45.334354+00:00",
+  "exported_at": "2026-12-05T05:43:42.421410+00:00",
   "qubit_counts": {
     "6": {
       "n_classes": 33,
-      "val_accuracy": 0.8737,
-      "test_accuracy": 0.8712
+      "val_accuracy": 0.8207,
+      "test_accuracy": 0.8258
     },
     "8": {
       "n_classes": 33,
-      "val_accuracy": 0.8914,
-      "test_accuracy": 0.8939
+      "val_accuracy": 0.8333,
+      "test_accuracy": 0.8409
     },
     "12": {
       "n_classes": 33,
-      "val_accuracy": 0.8662,
-      "test_accuracy": 0.8636
+      "val_accuracy": 0.8333,
+      "test_accuracy": 0.8157
     },
     "16": {
       "n_classes": 33,
-      "val_accuracy": 0.8561,
-      "test_accuracy": 0.8258
+      "val_accuracy": 0.8434,
+      "test_accuracy": 0.8157
     }
   },
   "classical_baseline": {
