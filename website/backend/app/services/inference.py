@@ -10,7 +10,7 @@ import torch
 from pennylane import numpy as pnp
 from PIL import Image
 
-import config  # also puts the repo root on sys.path, so `src` imports as a package
+from app.core import config
 from src.cnn_model import CnnFeatureExtractor
 from src.preprocess import prepare_image
 from src.quantum_model import apply_head, make_qnode
@@ -35,8 +35,6 @@ def decode_data_url(data_url):
 
 
 def check_image_dimensions(raw_bytes):
-    """Reject images whose pixel count would make decoding expensive (e.g. a tiny PNG that
-    expands to gigabytes). PIL reads only the header here, not the pixels."""
     try:
         with Image.open(io.BytesIO(raw_bytes)) as img:
             width, height = img.size
@@ -117,8 +115,6 @@ def get_quantum_model(n_qubits):
 
 
 def load_manifest():
-    """Accuracy numbers written by notebooks/02_quantum/06_export_models.ipynb.
-    Only the exported backend bundle has one; returns {} otherwise."""
     if "manifest" not in _MANIFEST_CACHE:
         manifest = {}
         if config.USE_BACKEND_BUNDLE and config.MANIFEST_PATH.exists():
@@ -148,8 +144,6 @@ def is_ready(n_qubits):
     if not files_exist:
         return False
     if config.USE_BACKEND_BUNDLE:
-        # The export notebook writes a manifest entry for every model it copies. Model files
-        # without one were not exported by it (e.g. copied in by hand) and may be stale.
         return str(n_qubits) in load_manifest().get("qubit_counts", {})
     return True
 
@@ -171,9 +165,6 @@ def available_qubit_options():
 
 
 def warm_up():
-    """Load every ready model and run each circuit once, so the first request doesn't pay
-    for loading weights and building the simulator. Failures are logged, not raised:
-    the server still starts and the request path reports the error."""
     start = time.perf_counter()
     load_manifest()
     try:

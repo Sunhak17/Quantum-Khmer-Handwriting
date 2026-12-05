@@ -1,6 +1,6 @@
 model_type,model,test_accuracy
-classical,baseline,0.904
-quantum,vqc_6q,0.803
-quantum,vqc_8q,0.8662
-quantum,vqc_12q,0.8535
-quantum,vqc_16q,0.8207
+classical,baseline,0.9394
+quantum,vqc_6q,0.8258
+quantum,vqc_8q,0.8409
+quantum,vqc_12q,0.8157
+quantum,vqc_16q,0.8157

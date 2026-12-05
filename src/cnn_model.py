@@ -3,8 +3,6 @@ import math
 import torch
 import torch.nn as nn
 
-# Works both as part of the `src` package (backend: `from src.x import ...`) and as a plain
-# module when src/ itself is on sys.path (the notebooks: `from x import ...`).
 try:
     from .config import IMG_HEIGHT, IMG_WIDTH
 except ImportError:

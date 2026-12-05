@@ -1,6 +1,0 @@
-Model,Precision,Recall,Accuracy,F1-Score,Qubits
-Classical CNN,0.934,0.929,0.929,0.929,N/A
-Quantum VQC (6q),0.879,0.861,0.861,0.86,6
-Quantum VQC (8q),0.906,0.886,0.886,0.885,8
-Quantum VQC (12q),0.878,0.854,0.854,0.851,12
-Quantum VQC (16q),0.85,0.821,0.821,0.811,16

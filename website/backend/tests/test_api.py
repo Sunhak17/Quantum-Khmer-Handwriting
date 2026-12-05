@@ -5,19 +5,16 @@ import pytest
 from fastapi.testclient import TestClient
 from PIL import Image, ImageDraw
 
-# website/backend is put on sys.path by pytest.ini (pythonpath = .).
-import config
-import inference
-from main import app
+from app.core import config
+from app.main import app
+from app.services import inference
 
 client = TestClient(app)
-
 
 def _png_data_url(img):
     buf = io.BytesIO()
     img.save(buf, format="PNG")
     return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode("ascii")
-
 
 def _sample_drawing_data_url():
     img = Image.new("L", (300, 120), color=255)
@@ -25,13 +22,11 @@ def _sample_drawing_data_url():
     draw.line([(60, 30), (60, 90), (240, 90)], fill=0, width=10)
     return _png_data_url(img)
 
-
 def _first_ready_qubits():
     for option in client.get("/api/qubit-options").json():
         if option["ready"]:
             return option["n_qubits"]
     pytest.skip("no trained model is deployed in website/backend/models")
-
 
 def test_health():
     response = client.get("/api/health")
@@ -67,8 +62,6 @@ def test_model_info():
         assert 0.0 <= entry["test_accuracy"] <= 1.0
 
 
-# Every model that /api/qubit-options reports as ready must actually predict: a 400 here means
-# the deployed bundle is broken, so it fails the test instead of being skipped.
 @pytest.mark.parametrize("n_qubits", config.QUBIT_SIZES)
 def test_predict_contract(n_qubits):
     if not inference.is_ready(n_qubits):
@@ -93,7 +86,6 @@ def test_predict_contract(n_qubits):
 
 
 def test_ready_models_match_manifest():
-    # With the deployed bundle, only models the export notebook recorded may be offered.
     if not config.USE_BACKEND_BUNDLE:
         pytest.skip("not using the backend model bundle")
     exported = {int(n) for n in inference.load_manifest().get("qubit_counts", {})}
