@@ -7,7 +7,6 @@ import time
 
 import numpy as np
 import torch
-from pennylane import numpy as pnp
 from PIL import Image
 
 from app.core import config
@@ -102,7 +101,7 @@ def get_quantum_model(n_qubits):
             _QUANTUM_CACHE[n_qubits] = None
         else:
             data = np.load(path)
-            weights = pnp.array(data["weights"])
+            weights = np.array(data["weights"])
             reupload = bool(data["reupload"]) if "reupload" in data.files else False
             qnode = make_qnode(n_qubits, n_layers=weights.shape[0], reupload=reupload)
             head = (
@@ -179,7 +178,7 @@ def warm_up():
             t = time.perf_counter()
             get_cnn_model(n)
             qnode, weights, _ = get_quantum_model(n)
-            qnode(pnp.zeros(n), weights)
+            qnode(np.zeros(n), weights)
             loaded.append(f"{n}q ({time.perf_counter() - t:.2f}s)")
         except Exception:
             logger.exception("Warm-up: could not load the %s-qubit model", n)
@@ -231,7 +230,7 @@ def predict_drawing(image_data_url, n_qubits):
 
     qnode, weights, head = quantum_result
     n_classes = len(id_to_label)
-    raw_output = np.array(qnode(pnp.array(cnn_features), weights))
+    raw_output = np.array(qnode(np.asarray(cnn_features), weights))
     head_weight, head_bias, log_scale = head
     probs = apply_head(raw_output, head_weight, head_bias, log_scale)
     pred_id = int(np.argmax(probs))
