@@ -46,7 +46,6 @@ const DrawCanvas = forwardRef<DrawCanvasHandle, DrawCanvasProps>(function DrawCa
 ) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const strokesRef = useRef<Stroke[]>([])
-  // The pointer currently drawing; other pointers (a second finger, palm) are ignored.
   const activePointerRef = useRef<number | null>(null)
 
   const getCtx = () => canvasRef.current?.getContext('2d') ?? null
@@ -116,7 +115,6 @@ const DrawCanvas = forwardRef<DrawCanvasHandle, DrawCanvasProps>(function DrawCa
     const ctx = getCtx()
     if (!stroke || !ctx) return
     setPen(ctx)
-    // Stylus/touch hardware reports more points than one per frame; use them all for smooth lines.
     const events = e.nativeEvent.getCoalescedEvents?.() ?? []
     const samples = events.length > 0 ? events : [e.nativeEvent]
     for (const s of samples) {

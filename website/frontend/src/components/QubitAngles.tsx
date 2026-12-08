@@ -2,14 +2,12 @@ interface QubitAnglesProps {
   angles: number[]
 }
 
-const PLOT_HEIGHT = 112 // px
+const PLOT_HEIGHT = 112
 
 function formatAngle(rad: number) {
   return `${rad.toFixed(2)} rad (${Math.round((rad * 180) / Math.PI)}°)`
 }
 
-// The CNN squeezes each image into one angle per qubit (0..π); the circuit starts with RY(angle)
-// on that qubit. One series -> one hue, no legend; exact values on hover and in the table.
 export default function QubitAngles({ angles }: QubitAnglesProps) {
   if (angles.length === 0) return null
   return (
@@ -23,7 +21,6 @@ export default function QubitAngles({ angles }: QubitAnglesProps) {
       </p>
 
       <div className="flex gap-2">
-        {/* y axis: recessive, three ticks */}
         <div className="relative w-6 shrink-0 text-[10px] text-slate-400" style={{ height: PLOT_HEIGHT }}>
           <span className="absolute -top-1.5 right-0">π</span>
           <span className="absolute top-1/2 right-0 -translate-y-1/2">π/2</span>
@@ -42,7 +39,6 @@ export default function QubitAngles({ angles }: QubitAnglesProps) {
             {angles.map((a, i) => {
               const frac = Math.min(Math.max(a / Math.PI, 0), 1)
               return (
-                // Full-height column is the hit target; the bar inside is the mark.
                 <div key={i} className="group relative flex h-full flex-1 items-end justify-center">
                   <div
                     className="w-full max-w-6 rounded-t bg-red-400 group-hover:bg-red-500"

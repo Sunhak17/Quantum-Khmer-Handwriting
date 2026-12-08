@@ -10,7 +10,6 @@ router = APIRouter(prefix="/api")
 def health():
     return {"status": "ok"}
 
-
 @router.get("/qubit-options", response_model=list[QubitOption])
 def qubit_options():
     return inference.available_qubit_options()

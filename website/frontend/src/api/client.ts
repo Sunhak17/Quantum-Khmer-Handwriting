@@ -2,7 +2,6 @@ import type { PredictResult, QubitOption } from "../types";
 
 const API_BASE = import.meta.env.VITE_API_URL ?? "";
 
-// Used until /api/limits answers, and if it can't be reached. Matches the backend default.
 export const DEFAULT_MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
 export async function fetchMaxImageBytes(): Promise<number> {
@@ -34,8 +33,6 @@ export async function fetchQubitOptions(): Promise<QubitOption[]> {
   }
 }
 
-// FastAPI sends `detail` as a string for our own errors (400/413) and as a list of
-// validation errors for malformed requests (422).
 function errorMessage(detail: unknown, status: number): string {
   if (typeof detail === "string" && detail) return detail;
   if (Array.isArray(detail) && detail.length > 0) {

@@ -1,16 +1,13 @@
 import { useEffect, useState } from 'react'
 
-import type { HistoryEntry, TopPrediction } from './types'
+import type { HistoryEntry, TopPrediction } from '../types'
 
 const STORAGE_KEY = 'khmer-hwr:history:v1'
-// Each entry carries a small 32x32 PNG, so this stays well under the ~5 MB localStorage quota.
 const MAX_ENTRIES = 100
 
 const isNum = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v)
 const isStr = (v: unknown): v is string => typeof v === 'string'
 
-// Saved entries can come from an older version of the app or be edited by hand, so check every
-// field the History page and CSV export read before trusting one.
 function isHistoryEntry(v: unknown): v is HistoryEntry {
   if (typeof v !== 'object' || v === null) return false
   const e = v as Record<string, unknown>
@@ -48,7 +45,7 @@ function saveHistory(entries: HistoryEntry[]) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(entries))
   } catch {
-    // Quota exceeded or storage disabled (e.g. private mode): keep history in memory only.
+    return
   }
 }
 

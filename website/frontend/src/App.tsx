@@ -1,7 +1,7 @@
 import { Route, Routes } from 'react-router-dom'
 
 import NavBar from './components/NavBar'
-import { usePersistentHistory } from './history'
+import { usePersistentHistory } from './hooks/usePersistentHistory'
 import HistoryPage from './pages/HistoryPage'
 import HomePage from './pages/HomePage'
 import type { PredictResult } from './types'

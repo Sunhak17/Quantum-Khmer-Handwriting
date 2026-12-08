@@ -10,7 +10,6 @@ export interface UploadImageHandle {
 interface UploadImageProps {
   onImageChange: (hasImage: boolean) => void
   disabled?: boolean
-  // From the backend's /api/limits, so users see the message before uploading.
   maxBytes?: number
 }
 

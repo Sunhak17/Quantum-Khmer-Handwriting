@@ -45,7 +45,6 @@ export default function HomePage({ onPredicted }: HomePageProps) {
     fetchQubitOptions()
       .then((options) => {
         setQubitOptions(options)
-        // Default to the smallest model that is actually ready to serve.
         const firstReady = options.find((o) => o.ready)
         setNQubits((current) =>
           current !== null && options.some((o) => o.ready && o.n_qubits === current)

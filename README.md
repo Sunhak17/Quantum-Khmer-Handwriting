@@ -49,5 +49,5 @@ Open `http://<host>:8000` — the frontend, its static assets, and the `/api/*` 
 
 ### Notes
 
-- The backend needs trained models to serve predictions. It first looks for the self-contained bundle committed at `website/backend/models/`; if that's missing, it falls back to `models/classical/` and `models/quantum/` at the project root (only present if you've run the training notebooks locally).
-- `notebooks/02_quantum/06_export_models.ipynb` regenerates `website/backend/models/` from the project root's trained models, in case you retrain and need to refresh the deployed bundle.
+- The backend needs trained models to serve predictions. It first looks for the self-contained bundle committed at `website/backend/app/models/`; if that's missing, it falls back to `models/classical/` and `models/quantum/` at the project root (only present if you've run the training notebooks locally).
+- `notebooks/02_quantum/06_export_models.ipynb` regenerates `website/backend/app/models/` from the project root's trained models, in case you retrain and need to refresh the deployed bundle.

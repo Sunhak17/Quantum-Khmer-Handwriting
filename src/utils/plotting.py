@@ -2,7 +2,6 @@ from pathlib import Path
 
 import matplotlib.font_manager as fm
 import matplotlib.pyplot as plt
-import numpy as np
 from sklearn.metrics import ConfusionMatrixDisplay
 
 PREFERRED_KHMER_FONTS = [
@@ -44,7 +43,6 @@ def plot_confusion_matrix(y_true, y_pred, labels, title, save_path, khmer_prop=N
                 disp.text_[i, j].set_text("")
             else:
                 disp.text_[i, j].set_fontsize(9 if n > 20 else 11)
-    accuracy = float(np.mean(np.asarray(y_true) == np.asarray(y_pred)))
     ax.set_xticklabels(labels, fontproperties=khmer_prop)
     ax.set_yticklabels(labels, fontproperties=khmer_prop)
     ax.set_title(f"{title}")

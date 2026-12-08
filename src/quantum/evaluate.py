@@ -5,14 +5,9 @@ import numpy as np
 from pennylane import numpy as pnp
 from sklearn.metrics import classification_report
 
-try:
-    from .config import FEATURES_DIR, LABEL_MAP_PATH, QUANTUM_MODELS_DIR
-    from .metrics import report_table
-    from .quantum_model import apply_head, make_qnode
-except ImportError:
-    from config import FEATURES_DIR, LABEL_MAP_PATH, QUANTUM_MODELS_DIR
-    from metrics import report_table
-    from quantum_model import apply_head, make_qnode
+from src.config import FEATURES_DIR, LABEL_MAP_PATH, QUANTUM_MODELS_DIR
+from src.utils.metrics import report_table
+from src.quantum.quantum_model import eval_probs, load_trained_model, make_class_probs, make_qnode
 
 def load_label_map():
     label_map = json.loads(LABEL_MAP_PATH.read_text(encoding="utf-8"))
@@ -25,20 +20,10 @@ def evaluate(n_qubits):
     data = np.load(FEATURES_DIR / f"input_alphabet_{n_qubits}_qubits.npz")
     X_test, y_test = pnp.array(data["test_features"]), data["test_labels"]
 
-    model_path = QUANTUM_MODELS_DIR / f"{n_qubits}q" / "best.npz"
-    d = np.load(model_path)
-    weights = pnp.array(d["weights"])
-    reupload = bool(d["reupload"]) if "reupload" in d.files else False
-    qnode = make_qnode(n_qubits, n_layers=weights.shape[0], reupload=reupload)
-    head_weight, head_bias, log_scale = d["head_weight"], d["head_bias"], float(d["log_scale"])
-
-    eval_batch = 64
-    probs_chunks = []
-    for start in range(0, len(X_test), eval_batch):
-        batch = X_test[start:start + eval_batch]
-        raw = pnp.stack(qnode(batch, weights), axis=-1)
-        probs_chunks.append(np.array(apply_head(raw, head_weight, head_bias, log_scale)))
-    probs = np.concatenate(probs_chunks, axis=0)
+    model = load_trained_model(QUANTUM_MODELS_DIR / f"{n_qubits}q" / "best.npz")
+    qnode = make_qnode(n_qubits, n_layers=model["weights"].shape[0], reupload=model["reupload"])
+    params = (model["weights"], model["head_weight"], model["head_bias"], model["log_scale"])
+    probs = eval_probs(make_class_probs(qnode), X_test, params)
 
     y_pred = probs.argmax(axis=1)
     accuracy = float((y_pred == y_test).mean())

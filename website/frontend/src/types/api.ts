@@ -21,9 +21,3 @@ export interface PredictResult {
   classical_prediction: string
   classical_confidence: number
 }
-
-export interface HistoryEntry extends PredictResult {
-  id: string
-  nQubits: number
-  createdAt: string
-}
