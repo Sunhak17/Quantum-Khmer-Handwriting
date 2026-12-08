@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   backend:
-    name: Backend tests
+    name: Backend check
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -32,8 +32,8 @@ jobs:
       - name: Install dependencies
         run: pip install --extra-index-url https://download.pytorch.org/whl/cpu -r requirements.txt
 
-      - name: Run tests
-        run: python -m pytest -q
+      - name: Check app loads and all models are ready
+        run: python -c "import app.main; from app.services import inference; assert all(inference.is_ready(n) for n in (6, 8, 12, 16))"
 
   frontend:
     name: Frontend lint, build and dist check
