@@ -1,10 +1,7 @@
 import cv2
 import numpy as np
 
-try:
-    from .config import IMG_HEIGHT, IMG_WIDTH
-except ImportError:
-    from config import IMG_HEIGHT, IMG_WIDTH
+from src.config import IMG_HEIGHT, IMG_WIDTH
 
 def _decode_to_gray(image_bytes):
     arr = np.frombuffer(image_bytes, dtype=np.uint8)
@@ -17,9 +14,9 @@ def prepare_image(image_bytes, img_height=IMG_HEIGHT, img_width=IMG_WIDTH, max_a
     gray = _decode_to_gray(image_bytes)
     inverted = 255 - gray
 
-    _, mask = cv2.threshold(inverted, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)
+    mask = cv2.threshold(inverted, 0, 255, cv2.THRESH_BINARY + cv2.THRESH_OTSU)[1]
 
-    contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    contours = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)[0]
     if contours:
         x, y, w, h = cv2.boundingRect(np.vstack(contours))
         cropped = inverted[y:y + h, x:x + w]

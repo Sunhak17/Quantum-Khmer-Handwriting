@@ -32,7 +32,6 @@ function toCsv(entries: HistoryEntry[]) {
 }
 
 function downloadCsv(entries: HistoryEntry[]) {
-  // Leading BOM so Excel opens the Khmer characters as UTF-8.
   const blob = new Blob(['\uFEFF' + toCsv(entries)], { type: 'text/csv;charset=utf-8;' })
   const url = URL.createObjectURL(blob)
   const a = document.createElement('a')

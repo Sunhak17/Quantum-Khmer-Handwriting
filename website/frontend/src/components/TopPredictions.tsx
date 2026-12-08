@@ -4,7 +4,6 @@ interface TopPredictionsProps {
   predictions: TopPrediction[]
 }
 
-// Ranked horizontal bars: one series, so one hue and no legend; values stay in text ink.
 export default function TopPredictions({ predictions }: TopPredictionsProps) {
   if (predictions.length === 0) return null
   return (

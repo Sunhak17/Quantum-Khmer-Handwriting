@@ -3,10 +3,7 @@ import math
 import torch
 import torch.nn as nn
 
-try:
-    from .config import IMG_HEIGHT, IMG_WIDTH
-except ImportError:
-    from config import IMG_HEIGHT, IMG_WIDTH
+from src.config import IMG_HEIGHT, IMG_WIDTH
 
 FEATURE_TEMPERATURE = 16.0
 _FLAT_SIZE = 16 * (IMG_HEIGHT // 4) * (IMG_WIDTH // 4)
