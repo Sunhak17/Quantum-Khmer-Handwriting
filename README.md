@@ -2,11 +2,6 @@
 
 Khmer handwriting recognition comparing a classical CNN against a hybrid quantum-classical model (PennyLane VQC), served through a FastAPI backend and a React frontend.
 
-## Links
-
-- **Website System:** https://quantum-khmer-handwriting.onrender.com
-- **Video Demo:** https://drive.google.com/file/d/1H3Cka00pzXCDqxQFGSoAfeW9yd9VK0Lm/view?usp=sharing
-
 ## How to run (development)
 
 ### 1. Backend (FastAPI)
@@ -44,8 +39,10 @@ cd ../backend
 pip install -r requirements.txt
 uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
+## Links
 
-Open `http://<host>:8000` — the frontend, its static assets, and the `/api/*` endpoints are all served from this one address, so there's no CORS or proxy setup to worry about.
+- **Website System:** https://quantum-khmer-handwriting.onrender.com
+- **Video Demo:** https://drive.google.com/file/d/1H3Cka00pzXCDqxQFGSoAfeW9yd9VK0Lm/view?usp=sharing
 
 ### Notes
 
