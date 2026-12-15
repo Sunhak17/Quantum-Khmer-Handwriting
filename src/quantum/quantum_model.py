@@ -15,26 +15,19 @@ def init_weights(n_qubits, n_layers=None, seed=0):
     values = rng.uniform(0, 2 * np.pi, size=(n_layers, n_qubits, 2))
     return pnp.array(values, requires_grad=True)
 
-def make_qnode(n_qubits, n_layers=None, noise_prob=0.0, reupload=None):
+def make_qnode(n_qubits, n_layers=None, reupload=None):
     if n_layers is None:
         n_layers = N_LAYERS
     if reupload is None:
         reupload = default_reupload(n_qubits)
 
-    if noise_prob > 0:
-        dev = qml.device("default.mixed", wires=n_qubits)
-        diff_method = "best"
-    else:
-        dev = qml.device("lightning.qubit", wires=n_qubits)
-        diff_method = "adjoint"
+    dev = qml.device("lightning.qubit", wires=n_qubits)
 
-    @qml.qnode(dev, interface="autograd", diff_method=diff_method)
+    @qml.qnode(dev, interface="autograd", diff_method="adjoint")
     def circuit(x, weights):
         def encode():
             for q in range(n_qubits):
                 qml.RY(x[..., q], wires=q)
-                if noise_prob > 0:
-                    qml.DepolarizingChannel(noise_prob, wires=q)
 
         if not reupload:
             encode()
@@ -45,14 +38,8 @@ def make_qnode(n_qubits, n_layers=None, noise_prob=0.0, reupload=None):
             for q in range(n_qubits):
                 qml.RY(weights[layer_idx, q, 0], wires=q)
                 qml.RZ(weights[layer_idx, q, 1], wires=q)
-                if noise_prob > 0:
-                    qml.DepolarizingChannel(noise_prob, wires=q)
             for q in range(n_qubits):
-                target = (q + 1) % n_qubits
-                qml.CNOT(wires=[q, target])
-                if noise_prob > 0:
-                    qml.DepolarizingChannel(noise_prob, wires=q)
-                    qml.DepolarizingChannel(noise_prob, wires=target)
+                qml.CNOT(wires=[q, (q + 1) % n_qubits])
 
         z = [qml.expval(qml.PauliZ(q)) for q in range(n_qubits)]
         zz = [qml.expval(qml.PauliZ(q) @ qml.PauliZ((q + 1) % n_qubits)) for q in range(n_qubits)]

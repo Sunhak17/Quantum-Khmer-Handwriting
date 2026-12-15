@@ -90,7 +90,7 @@ def predict_drawing(image_data_url, n_qubits):
     if not is_ready(n_qubits):
         raise ValueError(
             f"The {n_qubits}-qubit model is not available. Train it, then export it with "
-            "notebooks/02_quantum/06_export_models.ipynb."
+            "notebooks/02_quantum/04_export_models.ipynb."
         )
 
     id_to_label = get_label_map(n_qubits)

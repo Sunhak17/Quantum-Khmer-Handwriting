@@ -1,11 +1,11 @@
 from qiskit import QuantumCircuit
 
-def build_qiskit_circuit(weights, n_qubits, reupload, x=None, measure=False):
-    qc = QuantumCircuit(n_qubits, n_qubits) if measure else QuantumCircuit(n_qubits)
+def build_qiskit_circuit(weights, n_qubits, reupload):
+    qc = QuantumCircuit(n_qubits)
 
     def encode():
         for q in range(n_qubits):
-            qc.ry(0.0 if x is None else float(x[q]), q)
+            qc.ry(0.0, q)
 
     if not reupload:
         encode()
@@ -17,6 +17,4 @@ def build_qiskit_circuit(weights, n_qubits, reupload, x=None, measure=False):
             qc.rz(float(weights[layer, q, 1]), q)
         for q in range(n_qubits):
             qc.cx(q, (q + 1) % n_qubits)
-    if measure:
-        qc.measure(range(n_qubits), range(n_qubits))
     return qc

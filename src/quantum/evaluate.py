@@ -1,11 +1,14 @@
 import json
 import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import numpy as np
 from pennylane import numpy as pnp
 from sklearn.metrics import classification_report
 
-from src.config import FEATURES_DIR, LABEL_MAP_PATH, QUANTUM_MODELS_DIR
+from src.config import FEATURES_DIR, LABEL_MAP_PATH, QUANTUM_MODELS_DIR, QUBIT_SIZES
 from src.utils.metrics import report_table
 from src.quantum.quantum_model import eval_probs, load_trained_model, make_class_probs, make_qnode
 
@@ -42,7 +45,7 @@ def evaluate(n_qubits):
     return accuracy
 
 if __name__ == "__main__":
-    qubit_sizes = [int(a) for a in sys.argv[1:]] or [6, 8, 12]
+    qubit_sizes = [int(a) for a in sys.argv[1:]] or QUBIT_SIZES
     for n_qubits in qubit_sizes:
         evaluate(n_qubits)
         print()
