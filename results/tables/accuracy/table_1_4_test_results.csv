@@ -1,6 +1,6 @@
 Model,Qubits,Accuracy (%),Macro F1
 Classical CNN,—,93.9,0.939
-Hybrid VQC,6,82.6,0.824
-Hybrid VQC,8,84.1,0.838
-Hybrid VQC,12,81.6,0.81
-Hybrid VQC,16,81.6,0.81
+Hybrid VQC,6,85.9,0.858
+Hybrid VQC,8,89.9,0.898
+Hybrid VQC,12,87.1,0.871
+Hybrid VQC,16,88.6,0.886

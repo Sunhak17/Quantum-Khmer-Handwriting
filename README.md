@@ -47,4 +47,4 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000
 ### Notes
 
 - The backend needs trained models to serve predictions. It first looks for the self-contained bundle committed at `website/backend/app/models/`; if that's missing, it falls back to `models/classical/` and `models/quantum/` at the project root (only present if you've run the training notebooks locally).
-- `notebooks/02_quantum/06_export_models.ipynb` regenerates `website/backend/app/models/` from the project root's trained models, in case you retrain and need to refresh the deployed bundle.
+- `notebooks/02_quantum/04_export_models.ipynb` regenerates `website/backend/app/models/` from the project root's trained models, in case you retrain and need to refresh the deployed bundle.

@@ -3,23 +3,23 @@
   "qubit_counts": {
     "6": {
       "n_classes": 33,
-      "val_accuracy": 0.8207,
-      "test_accuracy": 0.8258
+      "val_accuracy": 0.851,
+      "test_accuracy": 0.8586
     },
     "8": {
       "n_classes": 33,
-      "val_accuracy": 0.8333,
-      "test_accuracy": 0.8409
+      "val_accuracy": 0.8763,
+      "test_accuracy": 0.899
     },
     "12": {
       "n_classes": 33,
-      "val_accuracy": 0.8333,
-      "test_accuracy": 0.8157
+      "val_accuracy": 0.8914,
+      "test_accuracy": 0.8712
     },
     "16": {
       "n_classes": 33,
-      "val_accuracy": 0.8434,
-      "test_accuracy": 0.8157
+      "val_accuracy": 0.899,
+      "test_accuracy": 0.8864
     }
   },
   "classical_baseline": {

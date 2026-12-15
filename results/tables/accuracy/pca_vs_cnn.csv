@@ -1,4 +1,0 @@
-qubits,pca_vqc_test_accuracy,cnn_vqc_test_accuracy
-6,0.346,0.8712
-8,0.3965,0.8939
-12,0.5505,0.8636
